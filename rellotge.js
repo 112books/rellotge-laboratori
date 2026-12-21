@@ -27,12 +27,20 @@
       passos: ['revelat-fibra', 'atur', 'fixat', 'rentat-fibra'] }
   ];
 
-  /* Bans que esgota la quimica. Límits orientatius per a 1 litre de
-     dissolucio de treball a 20 graus; es poden ajustar aqui mateix. */
+  /* Bans que esgota la quimica. Els valors per defecte son els que
+     recomana el fabricant per a 1 litre de dissolucio de treball i
+     copies de 20x25 cm (8x10 in), sense reposar:
+       - ILFORD MULTIGRADE developer 1+9: 100 copies
+       - ILFORD ILFOSTOP 1+19: 60 copies de paper RC (30 de fibra)
+       - ILFORD RAPID FIXER 1+4: 40 copies
+     Es poden canviar des del panell d'ajustos i es desen a l'aparell. */
   var QUIMICA = [
-    { id: 'revelador', nom: 'Revelador', limitUsos: 20, limitMinuts: 90 },
-    { id: 'atur', nom: 'Atur', limitUsos: 40, limitMinuts: 120 },
-    { id: 'fixador', nom: 'Fixador', limitUsos: 30, limitMinuts: 120 }
+    { id: 'revelador', nom: 'Revelador', usos: 100,
+      nota: 'MULTIGRADE 1+9' },
+    { id: 'atur', nom: 'Atur', usos: 60,
+      nota: 'ILFOSTOP 1+19' },
+    { id: 'fixador', nom: 'Fixador', usos: 40,
+      nota: 'RAPID FIXER 1+4' }
   ];
 
   var CLAU_EMAGATZEM = 'rellotge-laboratori-ajustos';
@@ -61,7 +69,6 @@
   var control = { registre: [], quimica: {} };
 
   var bucleId = null;
-  var bloqueigPantalla = null;
 
   /* ---------------------------------------------------------------
      Referències al DOM
@@ -98,7 +105,10 @@
     resumRegistre: document.getElementById('resum-registre'),
     llistaRegistre: document.getElementById('llista-registre'),
     botoExportaRegistre: document.getElementById('boto-exporta-registre'),
-    botoBuidaRegistre: document.getElementById('boto-buida-registre')
+    botoBuidaRegistre: document.getElementById('boto-buida-registre'),
+    ajustosQuimica: document.getElementById('ajustos-quimica'),
+    botoRestauraQuimica: document.getElementById('boto-restaura-quimica'),
+    blocDonacions: document.getElementById('bloc-donacions')
   };
 
   /* ---------------------------------------------------------------
@@ -218,7 +228,7 @@
     var q = {};
     var ara = new Date().getTime();
     for (var i = 0; i < QUIMICA.length; i++) {
-      q[QUIMICA[i].id] = { usos: 0, segons: 0, des: ara };
+      q[QUIMICA[i].id] = { usos: 0, segons: 0, des: ara, limit: QUIMICA[i].usos };
     }
     return { registre: [], quimica: q };
   }
@@ -243,6 +253,8 @@
             control.quimica[k].usos = d.quimica[k].usos || 0;
             control.quimica[k].segons = d.quimica[k].segons || 0;
             control.quimica[k].des = d.quimica[k].des || control.quimica[k].des;
+            var limit = parseInt(d.quimica[k].limit, 10);
+            control.quimica[k].limit = (limit > 0) ? limit : control.quimica[k].limit;
           }
         }
       }
@@ -252,12 +264,17 @@
     }
   }
 
-  function estatQuimica(q, dades) {
+  function limitQuimica(dades) {
+    var limit = parseInt(dades.limit, 10);
+    return (limit > 0) ? limit : 1;
+  }
+
+  function estatQuimica(dades) {
     var minuts = dades.segons / 60;
-    var proporcio = Math.max(dades.usos / q.limitUsos, minuts / q.limitMinuts);
-    var text = 'Nou';
-    if (proporcio >= 1) { text = 'Esgotat \u00b7 cal renovar'; }
-    else if (proporcio >= 0.8) { text = 'Gairebe esgotat'; }
+    var proporcio = dades.usos / limitQuimica(dades);
+    var text = 'Nova';
+    if (proporcio >= 1) { text = 'Esgotada \u00b7 cal renovar'; }
+    else if (proporcio >= 0.8) { text = 'Gairebe esgotada'; }
     else if (proporcio >= 0.5) { text = 'A mig us'; }
     return { proporcio: proporcio, text: text, minuts: minuts };
   }
@@ -269,8 +286,8 @@
     var ara = new Date().getTime();
     for (var i = 0; i < QUIMICA.length; i++) {
       var q = QUIMICA[i];
-      var dades = control.quimica[q.id] || { usos: 0, segons: 0, des: ara };
-      var e = estatQuimica(q, dades);
+      var dades = control.quimica[q.id] || { usos: 0, segons: 0, des: ara, limit: q.usos };
+      var e = estatQuimica(dades);
       var percentatge = Math.min(100, Math.round(e.proporcio * 100));
       var dies = Math.floor((ara - dades.des) / 86400000);
       var txtDies = dies <= 0 ? 'preparat avui'
@@ -281,9 +298,9 @@
       targeta.setAttribute('data-quimica', q.id);
       targeta.innerHTML =
         '<span class="quimica-nom">' + q.nom + '</span>' +
-        '<span class="quimica-usos">' + dades.usos + ' / ' + q.limitUsos + ' usos</span>' +
+        '<span class="quimica-usos">' + dades.usos + ' / ' + limitQuimica(dades) + ' copies</span>' +
         '<div class="mini-barra"><span style="width:' + percentatge + '%"></span></div>' +
-        '<span class="quimica-meta">' + Math.round(e.minuts) + ' min acumulats \u00b7 ' + txtDies + '</span>' +
+        '<span class="quimica-meta">' + q.nota + ' \u00b7 ' + Math.round(e.minuts) + ' min \u00b7 ' + txtDies + '</span>' +
         '<span class="quimica-estat">' + e.text + '</span>' +
         '<button type="button" class="boto boto-renova" data-renova="' + q.id + '">Renova</button>';
       graella.appendChild(targeta);
@@ -299,7 +316,8 @@
   function renovaQuimica(id) {
     var q = cercaQuimica(id);
     if (!q || !control.quimica[id]) { return; }
-    control.quimica[id] = { usos: 0, segons: 0, des: new Date().getTime() };
+    var limitActual = limitQuimica(control.quimica[id]);
+    control.quimica[id] = { usos: 0, segons: 0, des: new Date().getTime(), limit: limitActual };
     control.registre.unshift({
       t: new Date().getTime(),
       nom: 'Renovacio de ' + q.nom.toLowerCase(),
@@ -395,6 +413,90 @@
       }, 4000);
     } catch (e) {
       window.open('data:text/csv;charset=utf-8,' + encodeURIComponent(csv), '_blank');
+    }
+  }
+
+  function pintaAjustosQuimica() {
+    if (!el.ajustosQuimica) { return; }
+    el.ajustosQuimica.innerHTML = '';
+    for (var i = 0; i < QUIMICA.length; i++) {
+      var q = QUIMICA[i];
+      var dades = control.quimica[q.id];
+      var limit = dades ? limitQuimica(dades) : q.usos;
+
+      var fila = document.createElement('label');
+      fila.className = 'fila-ajust';
+      fila.setAttribute('for', 'limit-' + q.id);
+      fila.innerHTML =
+        '<span class="fila-nom">' + q.nom + '</span>' +
+        '<span class="fila-nota">' + q.nota + '</span>' +
+        '<input type="number" class="camp-numero" id="limit-' + q.id + '" ' +
+        'inputmode="numeric" min="1" max="999" step="1" value="' + limit + '" ' +
+        'aria-label="Usos per litre abans de renovar el ' + q.nom.toLowerCase() + '">';
+      el.ajustosQuimica.appendChild(fila);
+    }
+    var camps = el.ajustosQuimica.querySelectorAll('.camp-numero');
+    for (var j = 0; j < camps.length; j++) {
+      (function (camp) {
+        var id = camp.getAttribute('id').replace('limit-', '');
+        camp.onchange = function () {
+          posaLimitQuimica(id, camp.value);
+        };
+      })(camps[j]);
+    }
+  }
+
+  function posaLimitQuimica(id, valor) {
+    if (!control.quimica[id]) { return; }
+    var limit = parseInt(valor, 10);
+    if (isNaN(limit) || limit < 1) { limit = 1; }
+    if (limit > 999) { limit = 999; }
+    control.quimica[id].limit = limit;
+    desaControl();
+    pintaQuimica();
+    pintaAjustosQuimica();
+  }
+
+  function restauraLimitsQuimica() {
+    for (var i = 0; i < QUIMICA.length; i++) {
+      var q = QUIMICA[i];
+      if (control.quimica[q.id]) { control.quimica[q.id].limit = q.usos; }
+    }
+    desaControl();
+    pintaQuimica();
+    pintaAjustosQuimica();
+  }
+
+  function pintaDonacions() {
+    if (!el.blocDonacions) { return; }
+    el.blocDonacions.innerHTML = '';
+    if (typeof DONACIONS === 'undefined' || !DONACIONS) { return; }
+
+    var text = document.createElement('p');
+    text.className = 'nota nota-curta';
+    text.textContent = DONACIONS.text || '';
+    el.blocDonacions.appendChild(text);
+
+    var actius = 0;
+    var metode = DONACIONS.metode || [];
+    for (var i = 0; i < metode.length; i++) {
+      var m = metode[i];
+      if (!m || !m.url) { continue; }
+      actius = actius + 1;
+      var a = document.createElement('a');
+      a.className = 'boto boto-ample boto-donacio';
+      a.href = m.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
+      el.blocDonacions.appendChild(a);
+    }
+
+    if (actius === 0) {
+      var poc = document.createElement('p');
+      poc.className = 'nota nota-curta';
+      poc.textContent = 'Encara no hi ha cap via de donacio activa.';
+      el.blocDonacions.appendChild(poc);
     }
   }
 
@@ -628,31 +730,14 @@
      El rellotge
      --------------------------------------------------------------- */
 
-  /* Encadena un then amb el rebuig capturat al mateix nivell, perque cap
-     promesa rebutjada quedi sense tractar (p. ex. Wake Lock denegat). */
-  function capturaRebuig(promesa, fet) {
-    if (promesa && promesa['then']) {
-      promesa['then'](fet, function () { /* res a fer */ });
-    }
-  }
-
+  /* La vigilancia de la pantalla viu a vigilancia.js: fa servir el Screen
+     Wake Lock quan hi es i, si no (iOS vell), un video en bucle. */
   function demanaVigilancia() {
-    try {
-      if (navigator.wakeLock && navigator.wakeLock.request) {
-        capturaRebuig(navigator.wakeLock.request('screen'), function (b) {
-          bloqueigPantalla = b;
-        });
-      }
-    } catch (e) { /* els navegadors vells no ho tenen */ }
+    try { Vigilancia.demana(); } catch (e) { /* res */ }
   }
 
   function alliberaVigilancia() {
-    try {
-      if (bloqueigPantalla && bloqueigPantalla.release) {
-        capturaRebuig(bloqueigPantalla.release(), function () {});
-      }
-    } catch (e) { /* res */ }
-    bloqueigPantalla = null;
+    try { Vigilancia.allibera(); } catch (e) { /* res */ }
   }
 
   function potserTic(enter) {
@@ -819,6 +904,8 @@
       })(opcions[i]);
     }
 
+    el.botoRestauraQuimica.onclick = restauraLimitsQuimica;
+
     el.botoDesplegaRegistre.onclick = function () {
       if (teClasse(el.blocRegistre, 'amagat')) {
         treuClasse(el.blocRegistre, 'amagat');
@@ -941,6 +1028,8 @@
     pintaGraellaCicles();
     pintaQuimica();
     pintaRegistre();
+    pintaAjustosQuimica();
+    pintaDonacions();
     pintaReguladors();
     connecta();
     aplicaAjustos();

@@ -683,3 +683,96 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+
+/* ---------- Marca i logo ---------- */
+
+.marca {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.marca-logo { margin-right: 9px; display: block; }
+
+/* ---------- Ajustos de quimica ---------- */
+
+.fila-ajust {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #2b0807;
+}
+.fila-nom {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c23b32;
+}
+.fila-nota {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-right: 10px;
+  font-size: 11px;
+  color: #7d221c;
+}
+.camp-numero {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 86px;
+  min-height: 48px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #ff3b30;
+  background: #000000;
+  border: 2px solid #5c1310;
+  border-radius: 10px;
+}
+.camp-numero:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
+
+.nota-curta { margin: 6px 0 8px 0; }
+
+/* ---------- Donacions ---------- */
+
+.boto-donacio {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff6b60;
+  background: #140303;
+  border: 2px solid #8e1f19;
+  border-radius: 12px;
+}
+.boto-donacio:active { background: #2a0807; }
+.boto-donacio:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
+
+/* ---------- Video de vigilancia de pantalla ---------- */
+
+.video-vigilancia {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0.01;
+  z-index: -1;
+  pointer-events: none;
+}
+

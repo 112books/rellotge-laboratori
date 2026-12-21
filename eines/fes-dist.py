@@ -36,8 +36,8 @@ def main():
         '<link rel="stylesheet" href="estil.css">',
         "<style>\n" + css + "\n</style>")
 
-    # 2. scripts en linia (en el mateix ordre)
-    for nom in ("sons.js", "rellotge.js"):
+    # 2. scripts en linia (en el mateix ordre que a index.html)
+    for nom in ("sons.js", "donacions.js", "vigilancia.js", "rellotge.js"):
         codi = llegeix(nom)
         html = html.replace(
             '<script src="%s"></script>' % nom,

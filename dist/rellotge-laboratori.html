@@ -700,6 +700,99 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
+/* ---------- Marca i logo ---------- */
+
+.marca {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.marca-logo { margin-right: 9px; display: block; }
+
+/* ---------- Ajustos de quimica ---------- */
+
+.fila-ajust {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #2b0807;
+}
+.fila-nom {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c23b32;
+}
+.fila-nota {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-right: 10px;
+  font-size: 11px;
+  color: #7d221c;
+}
+.camp-numero {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 86px;
+  min-height: 48px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #ff3b30;
+  background: #000000;
+  border: 2px solid #5c1310;
+  border-radius: 10px;
+}
+.camp-numero:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
+
+.nota-curta { margin: 6px 0 8px 0; }
+
+/* ---------- Donacions ---------- */
+
+.boto-donacio {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff6b60;
+  background: #140303;
+  border: 2px solid #8e1f19;
+  border-radius: 12px;
+}
+.boto-donacio:active { background: #2a0807; }
+.boto-donacio:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
+
+/* ---------- Video de vigilancia de pantalla ---------- */
+
+.video-vigilancia {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0.01;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
 </style>
 </head>
 <body>
@@ -707,7 +800,27 @@ input[type="range"]::-moz-range-thumb {
 <div id="aplicacio">
 
   <header id="capcalera">
-    <h1>Rellotge de laboratori</h1>
+    <div class="marca">
+      <svg class="marca-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 7 H46"></path>
+          <path d="M21 10 L30 30.5"></path>
+          <path d="M43 10 L34 30.5"></path>
+          <path d="M30 30.5 H34"></path>
+          <path d="M30 30.5 L13 56"></path>
+          <path d="M34 30.5 L51 56"></path>
+          <path d="M10 57.5 H54"></path>
+        </g>
+        <g fill="#ff3b30">
+          <polygon points="27,22 37,22 32,29.5"></polygon>
+          <polygon points="20,55 44,55 32,44"></polygon>
+          <circle cx="26.5" cy="41.5" r="1.4"></circle>
+          <circle cx="37.5" cy="39" r="1.2"></circle>
+        </g>
+        <path d="M32 33 V43" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <h1>Rellotge de laboratori</h1>
+    </div>
     <button type="button" id="boto-ajustos" class="boto-icona" aria-label="Obre els ajustos de llum i so">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="3.5"></circle>
@@ -786,10 +899,6 @@ input[type="range"]::-moz-range-thumb {
     <p>Fet per a cambres fosques &middot; programari lliure (MIT) &middot; funciona sense internet</p>
     <p id="peu-enllacos">
       <a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Projecte a LinuxBCN.com</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://github.com/112books/rellotge-laboratori">Codi a GitHub</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://github.com/112books/rellotge-laboratori/archive/refs/heads/main.zip">Descarrega (ZIP)</a>
     </p>
   </footer>
 
@@ -823,8 +932,18 @@ input[type="range"]::-moz-range-thumb {
   <button type="button" id="boto-prova-so" class="boto boto-ample">Prova el so</button>
   <button type="button" id="boto-tanca-ajustos" class="boto boto-ample boto-secundari">Tanca</button>
 
+  <p class="ajust-nom ajust-titol">Consum de qu&iacute;mica (c&ograve;pies per litre)</p>
+  <p class="nota nota-curta">Valors recomanats pel fabricant per a 1 litre de dissoluci&oacute; de treball i c&ograve;pies de 20&times;25&nbsp;cm. Els pots canviar al teu gust.</p>
+  <div id="ajustos-quimica"></div>
+  <div class="segmented" style="margin-top:12px">
+    <button type="button" id="boto-restaura-quimica" class="boto boto-opcio">Restaura els valors recomanats</button>
+  </div>
+
+  <p class="ajust-nom ajust-titol">Suport al projecte</p>
+  <div id="bloc-donacions"></div>
+
   <p class="nota">Aquesta interf&iacute;cie fa servir nom&eacute;s vermells i negre per no vetllar el paper sensible a la llum. Els ajustos i el registre es desen en aquest navegador (localStorage): no surt cap dada d&rsquo;aquest aparell.</p>
-  <p class="nota"><a href="https://github.com/112books/rellotge-laboratori/blob/main/INSTAL-LACIO.md">Com instal&middot;lar-ho</a> &middot; <a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Projecte a LinuxBCN.com</a></p>
+  <p class="nota"><a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Instruccions, desc&agrave;rrega i projecte a LinuxBCN.com</a></p>
 </section>
 
 <script>
@@ -988,6 +1107,197 @@ var So = (function () {
 
 </script>
 <script>
+/* Rellotge de laboratori - configuracion de les donacions
+   ------------------------------------------------------------------
+   Aquest fitxer diu quines vies de donacio surten a l'aplicacio. Nomes
+   es mostren les que tenen una adreca (url) plena: si deixes una url
+   buida, aquell metode no apareix enlloc.
+
+   Per activar-ne un, omple la url. Per exemple:
+     https://github.com/sponsors/112books
+     https://ko-fi.com/EL-TEU-NOM
+     https://www.paypal.me/EL-TEU-NOM
+     https://www.buymeacoffee.com/EL-TEU-NOM
+   Per a Bizum o transferencia, posa la url buida i omple la nota amb
+   les dades que vulguis fer publiques.
+   ------------------------------------------------------------------ */
+
+var DONACIONS = {
+  titol: 'Convida\u2019m a un chupito de Rodinal',
+  text: 'El rellotge és lliure i gratuït i es manté amb temps voluntari. ' +
+        'Si t\u2019ha estalviat una còpia o una estona a la cambra fosca, ' +
+        'pots convidar-me a un chupito de Rodinal: es fa servir per pagar hores ' +
+        'de proves en aparells vells i per mantenir el projecte viu.',
+  metode: [
+    {
+      id: 'github',
+      nom: 'GitHub Sponsors',
+      url: 'https://github.com/sponsors/112books',
+      nota: 'Puntual o mensual, amb targeta'
+    },
+    {
+      id: 'bizum',
+      nom: 'Bizum',
+      url: '',
+      nota: ''
+    },
+    {
+      id: 'paypal',
+      nom: 'PayPal',
+      url: '',
+      nota: ''
+    },
+    {
+      id: 'kofi',
+      nom: 'Ko-fi',
+      url: '',
+      nota: ''
+    }
+  ],
+  contacte: 'https://linuxbcn.com/ca/contacte/'
+};
+
+</script>
+<script>
+/* Rellotge de laboratori - vigilancia de la pantalla
+   ------------------------------------------------------------------
+   Intenta que l'aparell no es posi en repos mentre el rellotge corre.
+
+   Dos camins:
+     1. Screen Wake Lock (Chrome, Edge, Firefox i Safari 16.4 o posterior).
+     2. Navegadors vells d'iOS, que no tenen Wake Lock: es reprodueix en
+        bucle un video negre minuscul (1,6 kB incrustat). Mentre hi ha un
+        video reproduint-se, l'iPad o l'iPhone no apaguen la pantalla.
+   Si cap dels dos camins funciona, no passa res: el rellotge funciona igual.
+
+   Us:
+     Vigilancia.demana();   // en comencar el compte enrere
+     Vigilancia.allibera(); // en aturar-lo
+   ------------------------------------------------------------------ */
+
+var Vigilancia = (function () {
+  'use strict';
+
+  /* Video negre de 16x16 px, 1 segon, en bucle (base64, 1,6 kB) */
+  var VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANKbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAA+gAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAnV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAA+gAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAPoAAAAAAABAAAAAAHtbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAKABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABmG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAVhzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFExhdmM2My4xLjEwMiBsaWJ4MjY0AAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAe/+EAFmdCwB7ZHsBEAAADAAQAAAMAUDxYuSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAABaoAAAAAAAAABhzdHRzAAAAAAAAAAEAAAAKAAAEAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAKAAAAAQAAADxzdHN6AAAAAAAAAAAAAAAKAAACgwAAAAkAAAAKAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAABRzdGNvAAAAAAAAAAEAAAN6AAAAYXVkdGEAAABZbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAsaWxzdAAAACSpdG9vAAAAHGRhdGEAAAABAAAAAExhdmY2My4xLjEwMgAAAAhmcmVlAAAC3W1kYXQAAAJxBgX//23cRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY1IHIzMjIyIGIzNTYwNWEgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDI1IC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MyBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MTExIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xMCBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTQwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAApliIQP8mKAAMPuAAAABUGaOB/qAAAABkGaVAf6gAAAAAVBmmA/1AAAAAVBmoA/1AAAAAVBmqA/1AAAAAVBmsA/1AAAAAVBmuA/1AAAAAVBmwA71AAAAAVBmyA31A==';
+
+  var bloqueig = null;
+  var element = null;
+  var actiu = false;
+
+  function teWakeLock() {
+    return !!(navigator.wakeLock && navigator.wakeLock.request);
+  }
+
+  /* ---------- cami 1: Screen Wake Lock ---------- */
+
+  function capturaRebuig(promesa, fet) {
+    if (promesa && promesa['then']) {
+      promesa['then'](fet, function () { /* res a fer */ });
+    }
+  }
+
+  function demanaWakeLock() {
+    try {
+      capturaRebuig(navigator.wakeLock.request('screen'), function (b) {
+        bloqueig = b;
+      });
+    } catch (e) { /* res */ }
+  }
+
+  function alliberaWakeLock() {
+    try {
+      if (bloqueig && bloqueig.release) {
+        capturaRebuig(bloqueig.release(), function () {});
+      }
+    } catch (e) { /* res */ }
+    bloqueig = null;
+  }
+
+  /* ---------- cami 2: video en bucle ---------- */
+
+  function creaVideo() {
+    if (element) { return element; }
+    try {
+      var v = document.createElement('video');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('muted', '');
+      v.setAttribute('loop', '');
+      v.setAttribute('preload', 'auto');
+      v.muted = true;
+      v.loop = true;
+      v.volume = 0;
+      v.className = 'video-vigilancia';
+      v.setAttribute('aria-hidden', 'true');
+      v.src = VIDEO;
+      document.body.appendChild(v);
+      element = v;
+    } catch (e) {
+      element = null;
+    }
+    return element;
+  }
+
+  function engegaVideo() {
+    var v = creaVideo();
+    if (!v) { return false; }
+    try {
+      var p = v.play();
+      if (p && p['catch']) { p['catch'](function () {}); }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function aturaVideo() {
+    if (!element) { return; }
+    try { element.pause(); } catch (e) { /* res */ }
+  }
+
+  /* ---------- API publica ---------- */
+
+  function demana() {
+    actiu = true;
+    if (teWakeLock()) {
+      demanaWakeLock();
+    } else {
+      engegaVideo();
+    }
+  }
+
+  function allibera() {
+    actiu = false;
+    alliberaWakeLock();
+    aturaVideo();
+  }
+
+  /* Si la pestanya torna del segon pla, el Wake Lock s'ha perdut: es demana
+     un altre cop. Tambe es torna a engegar el video si li cal. */
+  function revisa() {
+    if (!actiu) { return; }
+    if (teWakeLock()) {
+      if (!bloqueig) { demanaWakeLock(); }
+    } else if (element && element.paused) {
+      engegaVideo();
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { revisa(); }
+  });
+
+  return {
+    demana: demana,
+    allibera: allibera,
+    revisa: revisa,
+    teWakeLock: teWakeLock
+  };
+})();
+
+</script>
+<script>
 /* Rellotge de laboratori - logica principal
    ------------------------------------------------------------------
    JavaScript ES5: compatible amb Safari 9 (iOS 9) i anteriors.
@@ -1017,12 +1327,20 @@ var So = (function () {
       passos: ['revelat-fibra', 'atur', 'fixat', 'rentat-fibra'] }
   ];
 
-  /* Bans que esgota la quimica. Límits orientatius per a 1 litre de
-     dissolucio de treball a 20 graus; es poden ajustar aqui mateix. */
+  /* Bans que esgota la quimica. Els valors per defecte son els que
+     recomana el fabricant per a 1 litre de dissolucio de treball i
+     copies de 20x25 cm (8x10 in), sense reposar:
+       - ILFORD MULTIGRADE developer 1+9: 100 copies
+       - ILFORD ILFOSTOP 1+19: 60 copies de paper RC (30 de fibra)
+       - ILFORD RAPID FIXER 1+4: 40 copies
+     Es poden canviar des del panell d'ajustos i es desen a l'aparell. */
   var QUIMICA = [
-    { id: 'revelador', nom: 'Revelador', limitUsos: 20, limitMinuts: 90 },
-    { id: 'atur', nom: 'Atur', limitUsos: 40, limitMinuts: 120 },
-    { id: 'fixador', nom: 'Fixador', limitUsos: 30, limitMinuts: 120 }
+    { id: 'revelador', nom: 'Revelador', usos: 100,
+      nota: 'MULTIGRADE 1+9' },
+    { id: 'atur', nom: 'Atur', usos: 60,
+      nota: 'ILFOSTOP 1+19' },
+    { id: 'fixador', nom: 'Fixador', usos: 40,
+      nota: 'RAPID FIXER 1+4' }
   ];
 
   var CLAU_EMAGATZEM = 'rellotge-laboratori-ajustos';
@@ -1051,7 +1369,6 @@ var So = (function () {
   var control = { registre: [], quimica: {} };
 
   var bucleId = null;
-  var bloqueigPantalla = null;
 
   /* ---------------------------------------------------------------
      Referències al DOM
@@ -1088,7 +1405,10 @@ var So = (function () {
     resumRegistre: document.getElementById('resum-registre'),
     llistaRegistre: document.getElementById('llista-registre'),
     botoExportaRegistre: document.getElementById('boto-exporta-registre'),
-    botoBuidaRegistre: document.getElementById('boto-buida-registre')
+    botoBuidaRegistre: document.getElementById('boto-buida-registre'),
+    ajustosQuimica: document.getElementById('ajustos-quimica'),
+    botoRestauraQuimica: document.getElementById('boto-restaura-quimica'),
+    blocDonacions: document.getElementById('bloc-donacions')
   };
 
   /* ---------------------------------------------------------------
@@ -1208,7 +1528,7 @@ var So = (function () {
     var q = {};
     var ara = new Date().getTime();
     for (var i = 0; i < QUIMICA.length; i++) {
-      q[QUIMICA[i].id] = { usos: 0, segons: 0, des: ara };
+      q[QUIMICA[i].id] = { usos: 0, segons: 0, des: ara, limit: QUIMICA[i].usos };
     }
     return { registre: [], quimica: q };
   }
@@ -1233,6 +1553,8 @@ var So = (function () {
             control.quimica[k].usos = d.quimica[k].usos || 0;
             control.quimica[k].segons = d.quimica[k].segons || 0;
             control.quimica[k].des = d.quimica[k].des || control.quimica[k].des;
+            var limit = parseInt(d.quimica[k].limit, 10);
+            control.quimica[k].limit = (limit > 0) ? limit : control.quimica[k].limit;
           }
         }
       }
@@ -1242,12 +1564,17 @@ var So = (function () {
     }
   }
 
-  function estatQuimica(q, dades) {
+  function limitQuimica(dades) {
+    var limit = parseInt(dades.limit, 10);
+    return (limit > 0) ? limit : 1;
+  }
+
+  function estatQuimica(dades) {
     var minuts = dades.segons / 60;
-    var proporcio = Math.max(dades.usos / q.limitUsos, minuts / q.limitMinuts);
-    var text = 'Nou';
-    if (proporcio >= 1) { text = 'Esgotat \u00b7 cal renovar'; }
-    else if (proporcio >= 0.8) { text = 'Gairebe esgotat'; }
+    var proporcio = dades.usos / limitQuimica(dades);
+    var text = 'Nova';
+    if (proporcio >= 1) { text = 'Esgotada \u00b7 cal renovar'; }
+    else if (proporcio >= 0.8) { text = 'Gairebe esgotada'; }
     else if (proporcio >= 0.5) { text = 'A mig us'; }
     return { proporcio: proporcio, text: text, minuts: minuts };
   }
@@ -1259,8 +1586,8 @@ var So = (function () {
     var ara = new Date().getTime();
     for (var i = 0; i < QUIMICA.length; i++) {
       var q = QUIMICA[i];
-      var dades = control.quimica[q.id] || { usos: 0, segons: 0, des: ara };
-      var e = estatQuimica(q, dades);
+      var dades = control.quimica[q.id] || { usos: 0, segons: 0, des: ara, limit: q.usos };
+      var e = estatQuimica(dades);
       var percentatge = Math.min(100, Math.round(e.proporcio * 100));
       var dies = Math.floor((ara - dades.des) / 86400000);
       var txtDies = dies <= 0 ? 'preparat avui'
@@ -1271,9 +1598,9 @@ var So = (function () {
       targeta.setAttribute('data-quimica', q.id);
       targeta.innerHTML =
         '<span class="quimica-nom">' + q.nom + '</span>' +
-        '<span class="quimica-usos">' + dades.usos + ' / ' + q.limitUsos + ' usos</span>' +
+        '<span class="quimica-usos">' + dades.usos + ' / ' + limitQuimica(dades) + ' copies</span>' +
         '<div class="mini-barra"><span style="width:' + percentatge + '%"></span></div>' +
-        '<span class="quimica-meta">' + Math.round(e.minuts) + ' min acumulats \u00b7 ' + txtDies + '</span>' +
+        '<span class="quimica-meta">' + q.nota + ' \u00b7 ' + Math.round(e.minuts) + ' min \u00b7 ' + txtDies + '</span>' +
         '<span class="quimica-estat">' + e.text + '</span>' +
         '<button type="button" class="boto boto-renova" data-renova="' + q.id + '">Renova</button>';
       graella.appendChild(targeta);
@@ -1289,7 +1616,8 @@ var So = (function () {
   function renovaQuimica(id) {
     var q = cercaQuimica(id);
     if (!q || !control.quimica[id]) { return; }
-    control.quimica[id] = { usos: 0, segons: 0, des: new Date().getTime() };
+    var limitActual = limitQuimica(control.quimica[id]);
+    control.quimica[id] = { usos: 0, segons: 0, des: new Date().getTime(), limit: limitActual };
     control.registre.unshift({
       t: new Date().getTime(),
       nom: 'Renovacio de ' + q.nom.toLowerCase(),
@@ -1385,6 +1713,90 @@ var So = (function () {
       }, 4000);
     } catch (e) {
       window.open('data:text/csv;charset=utf-8,' + encodeURIComponent(csv), '_blank');
+    }
+  }
+
+  function pintaAjustosQuimica() {
+    if (!el.ajustosQuimica) { return; }
+    el.ajustosQuimica.innerHTML = '';
+    for (var i = 0; i < QUIMICA.length; i++) {
+      var q = QUIMICA[i];
+      var dades = control.quimica[q.id];
+      var limit = dades ? limitQuimica(dades) : q.usos;
+
+      var fila = document.createElement('label');
+      fila.className = 'fila-ajust';
+      fila.setAttribute('for', 'limit-' + q.id);
+      fila.innerHTML =
+        '<span class="fila-nom">' + q.nom + '</span>' +
+        '<span class="fila-nota">' + q.nota + '</span>' +
+        '<input type="number" class="camp-numero" id="limit-' + q.id + '" ' +
+        'inputmode="numeric" min="1" max="999" step="1" value="' + limit + '" ' +
+        'aria-label="Usos per litre abans de renovar el ' + q.nom.toLowerCase() + '">';
+      el.ajustosQuimica.appendChild(fila);
+    }
+    var camps = el.ajustosQuimica.querySelectorAll('.camp-numero');
+    for (var j = 0; j < camps.length; j++) {
+      (function (camp) {
+        var id = camp.getAttribute('id').replace('limit-', '');
+        camp.onchange = function () {
+          posaLimitQuimica(id, camp.value);
+        };
+      })(camps[j]);
+    }
+  }
+
+  function posaLimitQuimica(id, valor) {
+    if (!control.quimica[id]) { return; }
+    var limit = parseInt(valor, 10);
+    if (isNaN(limit) || limit < 1) { limit = 1; }
+    if (limit > 999) { limit = 999; }
+    control.quimica[id].limit = limit;
+    desaControl();
+    pintaQuimica();
+    pintaAjustosQuimica();
+  }
+
+  function restauraLimitsQuimica() {
+    for (var i = 0; i < QUIMICA.length; i++) {
+      var q = QUIMICA[i];
+      if (control.quimica[q.id]) { control.quimica[q.id].limit = q.usos; }
+    }
+    desaControl();
+    pintaQuimica();
+    pintaAjustosQuimica();
+  }
+
+  function pintaDonacions() {
+    if (!el.blocDonacions) { return; }
+    el.blocDonacions.innerHTML = '';
+    if (typeof DONACIONS === 'undefined' || !DONACIONS) { return; }
+
+    var text = document.createElement('p');
+    text.className = 'nota nota-curta';
+    text.textContent = DONACIONS.text || '';
+    el.blocDonacions.appendChild(text);
+
+    var actius = 0;
+    var metode = DONACIONS.metode || [];
+    for (var i = 0; i < metode.length; i++) {
+      var m = metode[i];
+      if (!m || !m.url) { continue; }
+      actius = actius + 1;
+      var a = document.createElement('a');
+      a.className = 'boto boto-ample boto-donacio';
+      a.href = m.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
+      el.blocDonacions.appendChild(a);
+    }
+
+    if (actius === 0) {
+      var poc = document.createElement('p');
+      poc.className = 'nota nota-curta';
+      poc.textContent = 'Encara no hi ha cap via de donacio activa.';
+      el.blocDonacions.appendChild(poc);
     }
   }
 
@@ -1618,31 +2030,14 @@ var So = (function () {
      El rellotge
      --------------------------------------------------------------- */
 
-  /* Encadena un then amb el rebuig capturat al mateix nivell, perque cap
-     promesa rebutjada quedi sense tractar (p. ex. Wake Lock denegat). */
-  function capturaRebuig(promesa, fet) {
-    if (promesa && promesa['then']) {
-      promesa['then'](fet, function () { /* res a fer */ });
-    }
-  }
-
+  /* La vigilancia de la pantalla viu a vigilancia.js: fa servir el Screen
+     Wake Lock quan hi es i, si no (iOS vell), un video en bucle. */
   function demanaVigilancia() {
-    try {
-      if (navigator.wakeLock && navigator.wakeLock.request) {
-        capturaRebuig(navigator.wakeLock.request('screen'), function (b) {
-          bloqueigPantalla = b;
-        });
-      }
-    } catch (e) { /* els navegadors vells no ho tenen */ }
+    try { Vigilancia.demana(); } catch (e) { /* res */ }
   }
 
   function alliberaVigilancia() {
-    try {
-      if (bloqueigPantalla && bloqueigPantalla.release) {
-        capturaRebuig(bloqueigPantalla.release(), function () {});
-      }
-    } catch (e) { /* res */ }
-    bloqueigPantalla = null;
+    try { Vigilancia.allibera(); } catch (e) { /* res */ }
   }
 
   function potserTic(enter) {
@@ -1809,6 +2204,8 @@ var So = (function () {
       })(opcions[i]);
     }
 
+    el.botoRestauraQuimica.onclick = restauraLimitsQuimica;
+
     el.botoDesplegaRegistre.onclick = function () {
       if (teClasse(el.blocRegistre, 'amagat')) {
         treuClasse(el.blocRegistre, 'amagat');
@@ -1931,6 +2328,8 @@ var So = (function () {
     pintaGraellaCicles();
     pintaQuimica();
     pintaRegistre();
+    pintaAjustosQuimica();
+    pintaDonacions();
     pintaReguladors();
     connecta();
     aplicaAjustos();

@@ -105,7 +105,7 @@ const quimica = await pagina.evaluate(() => {
   const t = document.querySelector('[data-quimica="revelador"] .quimica-usos');
   return t ? t.textContent : null;
 });
-comprova(quimica && quimica.indexOf('1 /') === 0, 'el comptador de revelador suma un us: ' + quimica);
+comprova(quimica && quimica.indexOf('1 / 100') === 0, 'el comptador de revelador suma un us (límit de fabricant): ' + quimica);
 const resum = await pagina.evaluate(() => {
   document.getElementById('boto-desplega-registre').click();
   return document.getElementById('resum-registre').textContent;
@@ -134,6 +134,24 @@ const abans = await pagina.evaluate(() => document.getElementById('vel').style.o
 await pagina.locator('#lliscador-llum').fill('20');
 const despres = await pagina.evaluate(() => document.getElementById('vel').style.opacity);
 comprova(Number(despres) > Number(abans), 'mes lluminositat = menys vela negra (' + abans + ' -> ' + despres + ')');
+await pagina.click('#boto-tanca-ajustos');
+
+console.log('7b. Límits de química i donacions');
+await pagina.click('#boto-ajustos');
+const camp = pagina.locator('#limit-revelador');
+comprova(await camp.count() === 1, 'hi ha el camp per canviar el límit del revelador');
+await camp.fill('25');
+await camp.dispatchEvent('change');
+const quimicaAmbLimit = await pagina.evaluate(() => document.querySelector('[data-quimica="revelador"] .quimica-usos').textContent);
+comprova(quimicaAmbLimit.indexOf('/ 25') !== -1, 'el límit es pot editar (ara / 25): ' + quimicaAmbLimit);
+await pagina.click('#boto-restaura-quimica');
+const quimicaRestaurada = await pagina.evaluate(() => document.querySelector('[data-quimica="revelador"] .quimica-usos').textContent);
+comprova(quimicaRestaurada.indexOf('/ 100') !== -1, 'Restaura torna al valor de fabricant: ' + quimicaRestaurada);
+const donacions = await pagina.evaluate(() => document.querySelectorAll('#bloc-donacions .boto-donacio').length);
+comprova(donacions >= 1, 'el bloc de donacions surt amb ' + donacions + ' via(es)');
+const enllacosExterns = await pagina.evaluate(() => Array.from(document.querySelectorAll('#aplicacio a')).map((a) => a.getAttribute('href')));
+comprova(enllacosExterns.every((h) => h.indexOf('github.com') === -1),
+  'cap enllaç a GitHub dins de l\'aplicació: ' + JSON.stringify(enllacosExterns));
 await pagina.click('#boto-tanca-ajustos');
 
 console.log('8. Sense internet');

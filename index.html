@@ -21,7 +21,27 @@
 <div id="aplicacio">
 
   <header id="capcalera">
-    <h1>Rellotge de laboratori</h1>
+    <div class="marca">
+      <svg class="marca-logo" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 7 H46"></path>
+          <path d="M21 10 L30 30.5"></path>
+          <path d="M43 10 L34 30.5"></path>
+          <path d="M30 30.5 H34"></path>
+          <path d="M30 30.5 L13 56"></path>
+          <path d="M34 30.5 L51 56"></path>
+          <path d="M10 57.5 H54"></path>
+        </g>
+        <g fill="#ff3b30">
+          <polygon points="27,22 37,22 32,29.5"></polygon>
+          <polygon points="20,55 44,55 32,44"></polygon>
+          <circle cx="26.5" cy="41.5" r="1.4"></circle>
+          <circle cx="37.5" cy="39" r="1.2"></circle>
+        </g>
+        <path d="M32 33 V43" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <h1>Rellotge de laboratori</h1>
+    </div>
     <button type="button" id="boto-ajustos" class="boto-icona" aria-label="Obre els ajustos de llum i so">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="3.5"></circle>
@@ -100,10 +120,6 @@
     <p>Fet per a cambres fosques &middot; programari lliure (MIT) &middot; funciona sense internet</p>
     <p id="peu-enllacos">
       <a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Projecte a LinuxBCN.com</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://github.com/112books/rellotge-laboratori">Codi a GitHub</a>
-      <span aria-hidden="true">&middot;</span>
-      <a href="https://github.com/112books/rellotge-laboratori/archive/refs/heads/main.zip">Descarrega (ZIP)</a>
     </p>
   </footer>
 
@@ -137,11 +153,23 @@
   <button type="button" id="boto-prova-so" class="boto boto-ample">Prova el so</button>
   <button type="button" id="boto-tanca-ajustos" class="boto boto-ample boto-secundari">Tanca</button>
 
+  <p class="ajust-nom ajust-titol">Consum de qu&iacute;mica (c&ograve;pies per litre)</p>
+  <p class="nota nota-curta">Valors recomanats pel fabricant per a 1 litre de dissoluci&oacute; de treball i c&ograve;pies de 20&times;25&nbsp;cm. Els pots canviar al teu gust.</p>
+  <div id="ajustos-quimica"></div>
+  <div class="segmented" style="margin-top:12px">
+    <button type="button" id="boto-restaura-quimica" class="boto boto-opcio">Restaura els valors recomanats</button>
+  </div>
+
+  <p class="ajust-nom ajust-titol">Suport al projecte</p>
+  <div id="bloc-donacions"></div>
+
   <p class="nota">Aquesta interf&iacute;cie fa servir nom&eacute;s vermells i negre per no vetllar el paper sensible a la llum. Els ajustos i el registre es desen en aquest navegador (localStorage): no surt cap dada d&rsquo;aquest aparell.</p>
-  <p class="nota"><a href="https://github.com/112books/rellotge-laboratori/blob/main/INSTAL-LACIO.md">Com instal&middot;lar-ho</a> &middot; <a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Projecte a LinuxBCN.com</a></p>
+  <p class="nota"><a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Instruccions, desc&agrave;rrega i projecte a LinuxBCN.com</a></p>
 </section>
 
 <script src="sons.js"></script>
+<script src="donacions.js"></script>
+<script src="vigilancia.js"></script>
 <script src="rellotge.js"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="titol-logo">
+  <title id="titol-logo">Rellotge de laboratori</title>
+  <desc>Un rellotge d'arena amb forma de matras de laboratori: boca ampla a dalt, estrenyiment al mig i base de matras, amb arena vermella i bombolles.</desc>
+  <g fill="none" stroke="#ff3b30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- boca del matras -->
+    <path d="M18 7 H46"/>
+    <!-- bulb de dalt: parets que estrenyen cap al coll de l'ampolla d'arena -->
+    <path d="M21 10 L30 30.5"/>
+    <path d="M43 10 L34 30.5"/>
+    <!-- estrenyiment -->
+    <path d="M30 30.5 H34"/>
+    <!-- bulb de baix: cos del matras -->
+    <path d="M30 30.5 L13 56"/>
+    <path d="M34 30.5 L51 56"/>
+    <!-- base -->
+    <path d="M10 57.5 H54"/>
+  </g>
+  <!-- arena -->
+  <g fill="#ff3b30">
+    <polygon points="27,22 37,22 32,29.5"/>
+    <polygon points="20,55 44,55 32,44"/>
+    <circle cx="26.5" cy="41.5" r="1.4"/>
+    <circle cx="37.5" cy="39" r="1.2"/>
+  </g>
+  <path d="M32 33 V43" fill="none" stroke="#ff3b30" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

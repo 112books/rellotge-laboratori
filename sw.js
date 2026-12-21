@@ -3,15 +3,18 @@
    Si algun fitxer falla, la pagina continua funcionant (es fa servir
    el que hi hagi a la memoria cau o la xarxa). */
 
-var CACHE = 'rellotge-laboratori-v1';
+var CACHE = 'rellotge-laboratori-v2';
 
 var FITXERS = [
   './',
   'index.html',
   'estil.css',
   'sons.js',
+  'donacions.js',
+  'vigilancia.js',
   'rellotge.js',
   'manifest.json',
+  'icones/logo.svg',
   'icones/icona-180.png',
   'icones/icona-192.png',
   'icones/icona-512.png',

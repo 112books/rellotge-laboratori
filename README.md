@@ -140,6 +140,7 @@ eines/servidor-local.py         servidor local (localhost)
 eines/fes-icones.py             genera les icones (Pillow)
 eines/fes-dist.py               genera la versió d'un sol fitxer
 eines/prova-navegador.mjs       proves automàtiques (Playwright)
+docs/pagina-projecte-linuxbcn.md   esborrany de la pagina del projecte
 CLAUDE.md                       guia del projecte per a Claude Code
 SPONSOR.md                      dossier de patrocini
 ```

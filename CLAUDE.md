@@ -47,6 +47,7 @@ manifest.json              manifest PWA (instal·lar a la pantalla d'inici)
 icones/                    icones PNG generades (180, 192, 512, maskable)
 dist/rellotge-laboratori.html   versió d'un sol fitxer, tot en línia
 eines/                     scripts de suport (servidor local, icones, dist, proves)
+docs/pagina-projecte-linuxbcn.md   esborrany de la pagina del projecte a linuxbcn.com
 ICONES i documents: INSTAL-LACIO.md, INSTALL.en.md, README.md, README.en.md,
 SPONSOR.md, CHANGELOG.md, LICENCIA
 ```

@@ -1,0 +1,16 @@
+{
+  "name": "rellotge-laboratori",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rellotge de cambra fosca amb llum vermella per al revelat de paper fotografic",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 eines/servidor-local.py",
+    "fes-dist": "python3 eines/fes-dist.py",
+    "icones": "python3 eines/fes-icones.py",
+    "test": "node eines/prova-navegador.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

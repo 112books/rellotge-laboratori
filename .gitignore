@@ -1,0 +1,10 @@
+# tgb — estat local del pont de Telegram, no es versiona
+.tgb/
+
+# Dependències de desenvolupament (nomes per a les proves de navegador)
+node_modules/
+package-lock.json
+
+# Fitxers del sistema
+.DS_Store
+*.swp

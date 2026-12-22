@@ -83,7 +83,12 @@ A canvi, el vostre nom o logotip apareix a la pàgina del projecte i al peu de l
 
 ## Convida'm a un chupito de Rodinal
 
-El rellotge és gratuït i es manté amb temps voluntari. Si t'ha estalviat una còpia o una estona a la cambra fosca, pots fer una donació des del panell d'ajustos de l'aplicació o des de [GitHub Sponsors](https://github.com/sponsors/112books). Es fa servir per pagar hores de proves i mantenir el projecte viu.
+El rellotge és gratuït i es manté amb temps voluntari. Si t'ha estalviat una còpia o una estona a la cambra fosca, pots fer una donació des del panell d'ajustos de l'aplicació:
+
+- **Bizum:** +34 687 836 757
+- **[GitHub Sponsors](https://github.com/sponsors/112books)** (targeta, puntual o mensual)
+
+Es fa servir per pagar hores de proves i mantenir el projecte viu.
 
 → [112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)
 → [Codi font a GitHub](https://github.com/112books/rellotge-laboratori)

@@ -37,8 +37,9 @@ apareixeria un nom, i ha de ser discret.
 Si et fa servei, la via més directa és una **donació** des del panell
 d'ajustos de l'aplicació o aquí:
 
+- **Bizum:** +34 687 836 757 (des de l'app del teu banc)
 - **GitHub Sponsors:** https://github.com/sponsors/112books
-- Altres vies (Bizum, Ko-fi, PayPal) s'activen a `donacions.js` quan hi són.
+- Altres vies (Ko-fi, PayPal) es poden activar a `donacions.js` quan calgui.
 
 Es fa servir per pagar hores de proves en aparells vells i mantenir el
 projecte viu.

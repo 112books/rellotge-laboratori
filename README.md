@@ -176,9 +176,10 @@ cap dependència externa i només negre i vermell. Són a [CLAUDE.md](CLAUDE.md)
 
 ## Donacions i patrocini
 
-- **Donacions**: "convida'm a un xupito de Rodinal". Des del panell d'ajustos
-  de l'aplicació o a [GitHub Sponsors](https://github.com/sponsors/112books).
-  Les vies actives es configuren a `donacions.js`.
+- **Donacions**: "convida'm a un chupito de Rodinal". Des del panell
+  d'ajustos de l'aplicació: **Bizum** al +34 687 836 757 o
+  [GitHub Sponsors](https://github.com/sponsors/112books). Les vies actives es
+  configuren a `donacions.js`.
 - **Marques i botigues**: [SPONSOR.md](SPONSOR.md) explica com col·laborar-hi,
   amb una aportació econòmica o **donant material a [Llumàtics](https://llumatics.com/)**
   per als seus tallers.

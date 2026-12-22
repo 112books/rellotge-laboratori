@@ -776,3 +776,36 @@ input[type="range"]::-moz-range-thumb {
   pointer-events: none;
 }
 
+
+/* ---------- Dada de donacio (Bizum) ---------- */
+
+.dada-donacio {
+  margin: 10px 0 0 0;
+  padding: 12px 14px;
+  background: #140303;
+  border: 2px solid #8e1f19;
+  border-radius: 12px;
+  text-align: center;
+}
+.dada-nom {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a2b24;
+}
+.dada-numero {
+  display: block;
+  margin: 4px 0 2px 0;
+  font-size: 20px;
+  color: #ff3b30;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+.dada-nota {
+  display: block;
+  font-size: 11px;
+  color: #7d221c;
+}
+

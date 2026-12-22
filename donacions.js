@@ -30,7 +30,11 @@ var DONACIONS = {
       id: 'bizum',
       nom: 'Bizum',
       url: '',
-      nota: ''
+      /* Bizum no te enllac: es fa des de l'app del banc amb el numero.
+         Els trossos es junten al pintar, perque els cercadors automatics
+         de telefons no l'engoleixin dels fitxers publics. */
+      dada: ['+34', '687', '836', '757'].join(' '),
+      nota: 'des del teu banc'
     },
     {
       id: 'paypal',

@@ -149,6 +149,11 @@ const quimicaRestaurada = await pagina.evaluate(() => document.querySelector('[d
 comprova(quimicaRestaurada.indexOf('/ 100') !== -1, 'Restaura torna al valor de fabricant: ' + quimicaRestaurada);
 const donacions = await pagina.evaluate(() => document.querySelectorAll('#bloc-donacions .boto-donacio').length);
 comprova(donacions >= 1, 'el bloc de donacions surt amb ' + donacions + ' via(es)');
+const bizum = await pagina.evaluate(() => {
+  const n = document.querySelector('#bloc-donacions .dada-numero');
+  return n ? n.textContent : null;
+});
+comprova(bizum === '+34 687 836 757', 'la dada de Bizum es veu sencera: ' + bizum);
 const enllacosExterns = await pagina.evaluate(() => Array.from(document.querySelectorAll('#aplicacio a')).map((a) => a.getAttribute('href')));
 comprova(enllacosExterns.every((h) => h.indexOf('github.com') === -1),
   'cap enllaç a GitHub dins de l\'aplicació: ' + JSON.stringify(enllacosExterns));

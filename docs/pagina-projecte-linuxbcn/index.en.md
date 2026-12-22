@@ -83,7 +83,12 @@ In return, your name or logo appears on this project page and in the app footer 
 
 ## Buy me a shot of Rodinal
 
-The timer is free and maintained on volunteer time. If it has saved you a print or an evening in the darkroom, you can donate from the app's settings panel or through [GitHub Sponsors](https://github.com/sponsors/112books). It pays for testing hours and keeps the project alive.
+The timer is free and maintained on volunteer time. If it has saved you a print or an evening in the darkroom, you can donate from the app's settings panel:
+
+- **Bizum (Spain):** +34 687 836 757
+- **[GitHub Sponsors](https://github.com/sponsors/112books)** (card, one-off or monthly)
+
+It pays for testing hours and keeps the project alive.
 
 → [112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)
 → [Source code on GitHub](https://github.com/112books/rellotge-laboratori)

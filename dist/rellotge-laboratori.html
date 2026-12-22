@@ -793,6 +793,39 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
+/* ---------- Dada de donacio (Bizum) ---------- */
+
+.dada-donacio {
+  margin: 10px 0 0 0;
+  padding: 12px 14px;
+  background: #140303;
+  border: 2px solid #8e1f19;
+  border-radius: 12px;
+  text-align: center;
+}
+.dada-nom {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a2b24;
+}
+.dada-numero {
+  display: block;
+  margin: 4px 0 2px 0;
+  font-size: 20px;
+  color: #ff3b30;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+.dada-nota {
+  display: block;
+  font-size: 11px;
+  color: #7d221c;
+}
+
+
 </style>
 </head>
 <body>
@@ -1143,7 +1176,11 @@ var DONACIONS = {
       id: 'bizum',
       nom: 'Bizum',
       url: '',
-      nota: ''
+      /* Bizum no te enllac: es fa des de l'app del banc amb el numero.
+         Els trossos es junten al pintar, perque els cercadors automatics
+         de telefons no l'engoleixin dels fitxers publics. */
+      dada: ['+34', '687', '836', '757'].join(' '),
+      nota: 'des del teu banc'
     },
     {
       id: 'paypal',
@@ -1785,15 +1822,36 @@ var Vigilancia = (function () {
     var metode = DONACIONS.metode || [];
     for (var i = 0; i < metode.length; i++) {
       var m = metode[i];
-      if (!m || !m.url) { continue; }
-      actius = actius + 1;
-      var a = document.createElement('a');
-      a.className = 'boto boto-ample boto-donacio';
-      a.href = m.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
-      el.blocDonacions.appendChild(a);
+      if (!m) { continue; }
+      if (m.url) {
+        actius = actius + 1;
+        var a = document.createElement('a');
+        a.className = 'boto boto-ample boto-donacio';
+        a.href = m.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
+        el.blocDonacions.appendChild(a);
+      } else if (m.dada) {
+        actius = actius + 1;
+        var capsa = document.createElement('p');
+        capsa.className = 'dada-donacio';
+        var nom = document.createElement('span');
+        nom.className = 'dada-nom';
+        nom.textContent = m.nom;
+        var dada = document.createElement('strong');
+        dada.className = 'dada-numero';
+        dada.textContent = m.dada;
+        capsa.appendChild(nom);
+        capsa.appendChild(dada);
+        if (m.nota) {
+          var nota = document.createElement('span');
+          nota.className = 'dada-nota';
+          nota.textContent = m.nota;
+          capsa.appendChild(nota);
+        }
+        el.blocDonacions.appendChild(capsa);
+      }
     }
 
     if (actius === 0) {

@@ -481,15 +481,36 @@
     var metode = DONACIONS.metode || [];
     for (var i = 0; i < metode.length; i++) {
       var m = metode[i];
-      if (!m || !m.url) { continue; }
-      actius = actius + 1;
-      var a = document.createElement('a');
-      a.className = 'boto boto-ample boto-donacio';
-      a.href = m.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
-      el.blocDonacions.appendChild(a);
+      if (!m) { continue; }
+      if (m.url) {
+        actius = actius + 1;
+        var a = document.createElement('a');
+        a.className = 'boto boto-ample boto-donacio';
+        a.href = m.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = m.nom + (m.nota ? ' \u00b7 ' + m.nota : '');
+        el.blocDonacions.appendChild(a);
+      } else if (m.dada) {
+        actius = actius + 1;
+        var capsa = document.createElement('p');
+        capsa.className = 'dada-donacio';
+        var nom = document.createElement('span');
+        nom.className = 'dada-nom';
+        nom.textContent = m.nom;
+        var dada = document.createElement('strong');
+        dada.className = 'dada-numero';
+        dada.textContent = m.dada;
+        capsa.appendChild(nom);
+        capsa.appendChild(dada);
+        if (m.nota) {
+          var nota = document.createElement('span');
+          nota.className = 'dada-nota';
+          nota.textContent = m.nota;
+          capsa.appendChild(nota);
+        }
+        el.blocDonacions.appendChild(capsa);
+      }
     }
 
     if (actius === 0) {

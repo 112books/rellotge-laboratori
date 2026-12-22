@@ -40,6 +40,9 @@ sense cobertura.
   límits de química. Tot es desa al navegador.
 - **Pantalla encesa**: mentre el rellotge corre intenta que l'aparell no es
   posi en repòs (Screen Wake Lock o, en iOS vell, un vídeo en bucle).
+- **Avís de mode avió**: cap aplicació web no pot silenciar les notificacions
+  ni les trucades; el rellotge recorda de posar el mòbil en mode avió abans
+  d'engegar (es pot desactivar als ajustos).
 - **Funciona sense internet**: service worker, PWA instal·lable i una versió
   d'un sol fitxer HTML per portar en un USB.
 - **Compatible amb iOS 9** i amb pantalles de 320 px.

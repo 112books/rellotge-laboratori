@@ -39,6 +39,9 @@ basement with no signal.
   chemistry limits. Everything is stored in the browser.
 - **Screen stays awake**: while the timer runs it asks the device not to
   sleep (Screen Wake Lock, or a looping video on old iOS).
+- **Airplane-mode reminder**: no web app can silence phone notifications or
+  calls, so the timer reminds you to switch to airplane mode before starting
+  (can be turned off in the settings).
 - **Works offline**: service worker, installable PWA and a single-file HTML
   version to carry on a USB stick.
 - **iOS 9 friendly** and usable on 320 px screens.

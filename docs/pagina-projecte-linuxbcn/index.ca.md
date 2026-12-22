@@ -45,6 +45,12 @@ Els límits de partida són els que recomana el fabricant per a 1 litre i còpie
 
 ---
 
+## Cap avís no et vetllarà el paper
+
+Hi ha un risc que no és el rellotge: una finestra de WhatsApp o una trucada que entra encén la pantalla i vetlla el full. Cap aplicació web no pot silenciar les notificacions del telèfon, per això el rellotge, abans d'engegar un compte enrere, et recorda de posar el dispositiu en **mode avió** o en **No molestar**. El recordatori surt un cop per sessió i es pot desactivar des del panell d'ajustos.
+
+---
+
 ## Funciona sense internet (i en iPads vells)
 
 Un cop carregat, el rellotge funciona **sense cap connexió**: es pot instal·lar a la pantalla d'inici com una aplicació i no fa ni una sola petició a internet. Cap compte d'usuari, cap servidor, cap dada que surti de l'aparell: els ajustos i el registre es queden al navegador.
@@ -72,12 +78,13 @@ Zero Google Analytics, zero scripts de tercers, zero peticions externes. Es pot 
 
 ## Es pot patrocinar
 
-Aquesta eina la fan servir fotògrafs de cambra fosca, escoles i tallers. Si tens un negoci relacionat amb la fotografia analògica —**fabricant o distribuïdor de química de laboratori, de paper fotogràfic, de cubetes o de material de cambra fosca**— pots col·laborar amb el projecte de dues maneres:
+Aquesta eina la fan servir fotògrafs de cambra fosca, escoles i tallers. La proposem entre dos: **LinuxBCN.com**, que la desenvolupa i la manté, i **[Llumàtics](https://linuxbcn.com/ca/projectes/llumatics/)**, l'escola de fotografia química de Barcelona, que la fa servir a les classes i als tallers. Si tens un negoci relacionat amb la fotografia analògica —**fabricant o distribuïdor de química de laboratori, de paper fotogràfic, de pel·lícula, de cubetes o de material de cambra fosca**— pots col·laborar de tres maneres:
 
-- **Aportació econòmica** per mantenir el desenvolupament i les proves en aparells vells.
-- **Donació de material** (química, paper, cubetes, material de laboratori) que es fa arribar a **[Llumàtics](https://linuxbcn.com/ca/projectes/llumatics/)**, el projecte d'educació i fotografia analògica amb qui treballem, per als seus tallers.
+- **Gold · patrocinador principal (500 €/any o 50 €/mes)** — el vostre nom o logotip **dins l'aplicació** (al peu i als crèdits del panell d'ajustos), amb un enllaç específic i una **recomanació dels vostres productes** a la mateixa aplicació.
+- **Silver · patrocinador (150 €/any o 15 €/mes)** — logotip i enllaç a aquesta pàgina i a la pàgina de Llumàtics, en els tres idiomes (català, castellà i anglès).
+- **Suport · material per a les classes** — pel·lícula de qualsevol format, paper, estris de laboratori i similars, que es fa arribar a Llumàtics per als seus tallers. El vostre nom surt al llistat d'empreses que donen suport al projecte.
 
-A canvi, el vostre nom o logotip apareix a la pàgina del projecte i al peu de l'aplicació (en vermell, per no vetllar el paper). Si hi esteu interessats, escriviu-nos des de la [pàgina de contacte](/contacte/).
+Tot és sempre material de fotografia analògica i tot és sempre **en vermell sobre negre**: res de finestres, res de rastreig, i l'aplicació continua funcionant sense internet. El mateix esquema es pot estendre al **[Positivador](https://positivador.linuxbcn.com/)**, l'altra aplicació del projecte. Si hi esteu interessats, escriviu-nos des de la [pàgina de contacte](/contacte/).
 
 ---
 

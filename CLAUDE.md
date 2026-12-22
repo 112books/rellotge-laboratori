@@ -32,9 +32,12 @@ obeir també en iPads i iPhones vells.
 4. **Cap dependència externa en temps d'execució.** Ni CDN, ni tipografies
    remotes, ni analítica. L'aplicació ha de poder obrir-se des d'un fitxer
    local o un USB.
-   **I cap enllaç a GitHub dins de l'aplicació**: l'única adreça externa que
-   hi surt és la pàgina del projecte a linuxbcn.com (al peu i al panell
-   d'ajustos). Les instruccions i les descàrregues viuen en aquella pàgina.
+   **I cap enllaç a GitHub dins de l'aplicació**: les adreces externes que hi
+   surten són la pàgina del projecte a linuxbcn.com (al peu i al panell
+   d'ajustos) i, només si n'hi ha, el patrocinador principal (`patrocinador.js`,
+   nivell Gold: el seu web i els seus productes). Les instruccions i les
+   descàrregues viuen en aquella pàgina. Els enllaços són `<a href>` normals:
+   no es demana res a la xarxa fins que algú els toca.
 5. **Àrees tàctils de 44 px com a mínim** i contrast suficient (les xifres
    principals fan uns 5,9:1 sobre negre).
 6. Els textos de la interfície són en **català**.
@@ -47,6 +50,7 @@ estil.css                  estil de cambra fosca (vermell sobre negre)
 rellotge.js                lògica: rellotge, cicles, registre, ajustos
 sons.js                    motor de so (Web Audio + WAV incrustat de reserva)
 donacions.js               configuració de les vies de donació (nomes surten les que tenen url)
+patrocinador.js            patrocinador principal (Gold): nom, enllac i productes (buit = no surt res)
 vigilancia.js              pantalla encesa: Screen Wake Lock + video en bucle de reserva
 sw.js                      service worker: memòria cau fora de línia
 manifest.json              manifest PWA (instal·lar a la pantalla d'inici)
@@ -54,7 +58,7 @@ icones/                    icones PNG generades (180, 192, 512, maskable)
 dist/rellotge-laboratori.html   versió d'un sol fitxer, tot en línia
 eines/                     scripts de suport (servidor local, icones, dist, proves)
 docs/captures/             captures de pantalla per a la pagina del projecte
-docs/pagina-projecte-linuxbcn/   copia de la pagina del projecte (index.ca.md i index.en.md)
+docs/pagina-projecte-linuxbcn/   copia de la pagina del projecte (index.ca.md, index.en.md i index.es.md)
 icones/logo.svg            logo: rellotge d'arena amb forma de matras
 ICONES i documents: INSTAL-LACIO.md, INSTALL.en.md, README.md, README.en.md,
 SPONSOR.md, CHANGELOG.md, LICENCIA
@@ -103,9 +107,18 @@ cal regenerar `dist/` abans de fer el commit.**
 - `Vigilancia` (a `vigilancia.js`) intenta que la pantalla no s'apagui: fa
   servir el Screen Wake Lock si existeix i, en iOS vell (que no en té), un
   video negre d'1,6 kB en bucle, que és el truc que funciona allà.
-- Els ajustos (llum, volum, tic) i el control horari es guarden a
-  `localStorage` amb les claus `rellotge-laboratori-ajustos` i
+- Els ajustos (llum, volum, tic, avís de mode avió) i el control horari es
+  guarden a `localStorage` amb les claus `rellotge-laboratori-ajustos` i
   `rellotge-laboratori-control`. No surt cap dada de l'aparell.
+- **Avís de mode avió** (`obreAvis()`): una aplicació web no pot silenciar les
+  notificacions ni les trucades del telèfon. Per això, abans del primer compte
+  enrere de cada sessió, surt un avís que recorda de posar el dispositiu en
+  mode avió o No molestar (un cop per sessió, i es pot desactivar des del
+  panell d'ajustos amb `ajustos.avis = 'mai'`).
+- **Patrocinador principal**: `pintaPatrocinador()` llegeix `PATROCINADOR`
+  (`patrocinador.js`). Si `nom` és buit no pinta res; si hi és, posa una línia
+  "Amb el suport de …" al peu i un bloc amb el seu enllaç i els seus productes
+  al panell d'ajustos.
 
 ## Dades
 
@@ -118,6 +131,9 @@ cal regenerar `dist/` abans de fer el commit.**
   canviar des del panell d'ajustos (o amb el botó de restaurar).
 - Les donacions es configuren a `donacions.js` (`DONACIONS.metode`): les que
   tenen la `url` buida no surten enlloc.
+- El patrocinador principal es configura a `patrocinador.js` (`nom`, `url`,
+  `text`, `productes`). El nivell Gold del patrocini és l'únic que surt dins
+  l'aplicació; els nivells i els preus són a `SPONSOR.md`.
 - El registre desa un màxim de 200 entrades (`MAX_REGISTRE`).
 
 ## Publicar els canvis
@@ -131,8 +147,9 @@ cal regenerar `dist/` abans de fer el commit.**
 
 - Traducció de la interfície a l'anglès (ara els textos són dins de
   `index.html` i `rellotge.js`, caldrà extreure'ls a un diccionari).
-- Contactar les marques col·laboradores (document privat, fora d'aquest
-  repositori: `linuxbcn-2026/privat/projectes/rellotge-laboratori/`).
+- Contactar les marques col·laboradores: els correus, l'index i el seguiment
+  són al repositori privat `linuxbcn-2026/privat/projectes/rellotge-laboratori/`
+  (mai en aquest repo públic).
 - Compartir el registre entre dispositius (ara és local al navegador).
 - Mode "sessió de revelat" amb comptador de còpies.
 - Botons per editar el límit de química també des de la targeta mateixa.

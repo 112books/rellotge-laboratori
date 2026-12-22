@@ -125,6 +125,7 @@
     <p id="peu-enllacos">
       <a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Projecte a LinuxBCN.com</a>
     </p>
+    <p id="peu-patrocinador" class="amagat"></p>
   </footer>
 
 </div>
@@ -167,12 +168,31 @@
   <p class="ajust-nom ajust-titol">Suport al projecte</p>
   <div id="bloc-donacions"></div>
 
+  <div id="bloc-patrocinador"></div>
+
+  <p class="ajust-nom ajust-titol">Avisos i trucades</p>
+  <p class="nota nota-curta">Una aplicaci&oacute; web no pot silenciar les notificacions ni les trucades del tel&egrave;fon. Per aix&ograve; el rellotge et recorda de posar el dispositiu en <strong>mode avi&oacute;</strong> o en <strong>No molestar</strong> abans d&rsquo;engegar un compte enrere: una sola finestra que entra pot encendre la pantalla i vetllar el paper.</p>
+  <div class="segmented" role="group" aria-label="Av&iacute;s de mode avi&oacute;">
+    <button type="button" class="boto boto-opcio" data-avis="sempre">Recorda-m&rsquo;ho</button>
+    <button type="button" class="boto boto-opcio" data-avis="mai">No cal</button>
+  </div>
+
   <p class="nota">Aquesta interf&iacute;cie fa servir nom&eacute;s vermells i negre per no vetllar el paper sensible a la llum. Els ajustos i el registre es desen en aquest navegador (localStorage): no surt cap dada d&rsquo;aquest aparell.</p>
   <p class="nota"><a href="https://linuxbcn.com/ca/projectes/rellotge-laboratori/">Instruccions, desc&agrave;rrega i projecte a LinuxBCN.com</a></p>
 </section>
 
+<div id="fons-avis" class="amagat"></div>
+<section id="avis-avio" class="amagat" role="alertdialog" aria-modal="true" aria-labelledby="titol-avis-avio">
+  <h2 id="titol-avis-avio">Mode avi&oacute;</h2>
+  <p class="avis-text">Posa el dispositiu en <strong>mode avi&oacute;</strong> o activa el <strong>No molestar</strong> abans d&rsquo;engegar el rellotge.</p>
+  <p class="nota nota-curta">Cap aplicaci&oacute; web no pot parar els avisos ni les trucades del tel&egrave;fon: una finestra de missatgeria o una trucada que entra pot encendre la pantalla i vetllar el paper. El rellotge no hi pot fer res m&eacute;s que recordar-t&rsquo;ho.</p>
+  <button type="button" id="boto-avis-engega" class="boto boto-gran">Entesos, engega</button>
+  <button type="button" id="boto-avis-mai" class="boto boto-ample boto-secundari">No m&rsquo;ho tornis a recordar</button>
+</section>
+
 <script src="sons.js"></script>
 <script src="donacions.js"></script>
+<script src="patrocinador.js"></script>
 <script src="vigilancia.js"></script>
 <script src="rellotge.js"></script>
 </body>

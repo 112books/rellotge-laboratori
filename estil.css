@@ -763,6 +763,91 @@ input[type="range"]::-moz-range-thumb {
 .boto-donacio:active { background: #2a0807; }
 .boto-donacio:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
 
+/* ---------- Avis de mode avio (avisos i trucades) ---------- */
+
+#fons-avis {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 960;
+}
+
+#avis-avio {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 970;
+  max-height: 92%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #0d0202;
+  border-top: 2px solid #ff3b30;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 18px 26px 18px;
+}
+
+#avis-avio h2 {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ff6b60;
+}
+
+.avis-text {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #ff3b30;
+}
+.avis-text strong { color: #ff6b60; }
+
+/* ---------- Patrocinador principal (Gold) ---------- */
+
+.patrocinador-nom {
+  display: block;
+  margin: 14px 0 2px 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a2b24;
+}
+
+.patrocinador-text {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #a8322a;
+}
+
+.boto-patrocinador {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #ff6b60;
+  background: #140303;
+  border: 2px solid #5c1310;
+  border-radius: 12px;
+}
+.boto-patrocinador:active { background: #2a0807; }
+.boto-patrocinador:focus { outline: 3px solid #ff3b30; outline-offset: 2px; }
+.boto-patrocinador strong { color: #ff3b30; font-weight: 700; }
+.boto-patrocinador span { display: block; margin-top: 4px; font-size: 11px; color: #9a2b24; }
+
+#peu-patrocinador { margin: 8px 0 0 0; font-size: 11px; color: #7d221c; }
+#peu-patrocinador a { color: #9a2b24; text-decoration: underline; }
+#peu-patrocinador a:active { color: #ff6b60; }
+
 /* ---------- Video de vigilancia de pantalla ---------- */
 
 .video-vigilancia {

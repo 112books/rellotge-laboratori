@@ -45,6 +45,12 @@ The default limits are the manufacturer's recommendations for 1 litre and 20×25
 
 ---
 
+## No notification will fog your paper
+
+There is one risk that is not the timer: a WhatsApp window or an incoming call lights up the screen and fogs the print. No web app can silence the phone's notifications, so before starting a countdown the timer reminds you to put the device in **airplane mode** or in **Do Not Disturb**. The reminder appears once per session and can be switched off in the settings panel.
+
+---
+
 ## Works offline (and on old iPads)
 
 Once loaded, the timer works **with no connection at all**: it installs to the home screen like an app and makes not a single network request. No user account, no server, no data leaving the device: settings and the log stay in the browser.
@@ -72,12 +78,13 @@ Zero Google Analytics, zero third-party scripts, zero external requests. The who
 
 ## Sponsorship
 
-This tool is used by darkroom photographers, schools and workshops. If you run a business in analogue photography —**a maker or distributor of lab chemistry, photographic paper, trays or darkroom equipment**— you can support the project in two ways:
+This tool is used by darkroom photographers, schools and workshops. It comes from two of us: **LinuxBCN.com**, which develops and maintains it, and **[Llumàtics](https://linuxbcn.com/en/projectes/llumatics/)**, the school of chemical photography in Barcelona, which uses it in its classes and workshops. If you run a business in analogue photography —**a maker or distributor of lab chemistry, photographic paper, film, trays or darkroom equipment**— there are three ways to work with us:
 
-- **Financial support** to keep development and testing on old hardware going.
-- **Material donations** (chemistry, paper, trays, lab equipment) that go to **[Llumàtics](https://linuxbcn.com/en/projectes/llumatics/)**, the analogue photography and education project we work with, for their workshops.
+- **Gold · lead sponsor (€500/year or €50/month)** — your name or logo **inside the app** (footer and credits in the settings panel), with a specific link and a **recommendation of your products** in the app itself.
+- **Silver · sponsor (€150/year or €15/month)** — logo and link on this page and on the Llumàtics page, in all three languages (Catalan, Spanish and English).
+- **Support · material for the workshops** — film in any format, paper, lab tools and similar, delivered to Llumàtics for their workshops. Your name goes in the list of companies supporting the project.
 
-In return, your name or logo appears on this project page and in the app footer (in red, so it does not fog the paper). If you are interested, write to us from the [contact page](/en/contacte/).
+Everything is always analogue photography material and always **red on black**: no pop-ups, no tracking, and the app keeps working offline. The same scheme can be extended to the **[Positivador](https://positivador.linuxbcn.com/)**, the project's other app. If you are interested, write to us from the [contact page](/en/contacte/).
 
 ---
 

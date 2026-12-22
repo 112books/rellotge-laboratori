@@ -1,5 +1,25 @@
 # Canvis
 
+## 1.2.0
+
+- **Avís de mode avió**: cap aplicació web no pot silenciar les notificacions
+  ni les trucades del telèfon. Abans del primer compte enrere de cada sessió
+  surt un avís (vermell sobre negre, com la resta) que recorda de posar el
+  dispositiu en mode avió o No molestar, amb un botó per no tornar-ho a
+  demanar. Es pot desactivar des del panell d'ajustos ("Avisos i trucades").
+- **Patrocinador principal (Gold)**: nou `patrocinador.js` (buit per defecte).
+  Si hi ha patrocinador, surt una línia "Amb el suport de …" al peu i un bloc
+  amb el seu enllaç i la recomanació dels seus productes al panell d'ajustos.
+  Si el fitxer és buit no canvia res.
+- **`SPONSOR.md` amb tres nivells** de col·laboració (Gold 500 €/any o
+  50 €/mes, Silver 150 €/any o 15 €/mes, Suport amb material per a les
+  classes), en català, castellà i anglès, i extensibles al Positivador.
+- **Pàgina del projecte**: apartat de patrocini nou en català i anglès (amb
+  Llumàtics, l'escola de fotografia química de Barcelona, com a soci), i text
+  en castellà a punt a `docs/pagina-projecte-linuxbcn/index.es.md`.
+- Proves de navegador ampliades: avís de mode avió i patrocinador principal
+  (blocs 3b i 7c).
+
 ## 1.1.0
 
 - **Logo propi**: un rellotge d'arena amb forma de matràs de laboratori

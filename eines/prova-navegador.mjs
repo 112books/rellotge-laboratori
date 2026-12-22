@@ -82,8 +82,14 @@ await pagina.click('#menys-minuts');
 await pagina.click('#mes-segons');
 comprova((await pagina.textContent('#pantalla-temps')) === '00:05', 'temps a mida = 00:05');
 
-console.log('4. Compte enrere i alarma');
+console.log('3b. Avís de mode avió');
 await pagina.click('#boto-inici');
+comprova(await pagina.isVisible('#avis-avio'), 'el recordatori de mode avió surt abans d\'engegar');
+comprova((await pagina.textContent('#pantalla-temps')) === '00:05', 'el rellotge no compta fins que es tanca l\'avís');
+await pagina.click('#boto-avis-engega');
+comprova(!(await pagina.isVisible('#avis-avio')), 'el recordatori es tanca en acceptar-lo');
+
+console.log('4. Compte enrere i alarma');
 await pagina.clock.fastForward(2000);
 const mig = await pagina.textContent('#pantalla-temps');
 comprova(mig === '00:03' || mig === '00:04', 'el compte enrere baixa (' + mig + ')');
@@ -148,6 +154,15 @@ await pagina.click('#boto-restaura-quimica');
 const quimicaRestaurada = await pagina.evaluate(() => document.querySelector('[data-quimica="revelador"] .quimica-usos').textContent);
 comprova(quimicaRestaurada.indexOf('/ 100') !== -1, 'Restaura torna al valor de fabricant: ' + quimicaRestaurada);
 const donacions = await pagina.evaluate(() => document.querySelectorAll('#bloc-donacions .boto-donacio').length);
+const avisBtn = await pagina.evaluate(() => document.querySelectorAll('[data-avis]').length);
+comprova(avisBtn === 2, 'hi ha els dos botons de l\'avís de mode avió (' + avisBtn + ')');
+await pagina.click('[data-avis="mai"]');
+const avisActiu = await pagina.evaluate(() => {
+  const b = document.querySelector('[data-avis="mai"]');
+  return b ? b.className.indexOf('boto-opcio-actiu') !== -1 : false;
+});
+comprova(avisActiu, 'el botó de l\'avís queda marcat en triar-lo');
+await pagina.click('[data-avis="sempre"]');
 comprova(donacions >= 1, 'el bloc de donacions surt amb ' + donacions + ' via(es)');
 const bizum = await pagina.evaluate(() => {
   const n = document.querySelector('#bloc-donacions .dada-numero');
@@ -158,6 +173,45 @@ const enllacosExterns = await pagina.evaluate(() => Array.from(document.querySel
 comprova(enllacosExterns.every((h) => h.indexOf('github.com') === -1),
   'cap enllaç a GitHub dins de l\'aplicació: ' + JSON.stringify(enllacosExterns));
 await pagina.click('#boto-tanca-ajustos');
+
+console.log('7c. Patrocinador principal (Gold)');
+const patrocioBuit = await pagina.evaluate(() => ({
+  bloc: document.getElementById('bloc-patrocinador').children.length,
+  peu: document.getElementById('peu-patrocinador').className
+}));
+comprova(patrocioBuit.bloc === 0 && patrocioBuit.peu.indexOf('amagat') !== -1,
+  'sense patrocinador no surt res: ' + JSON.stringify(patrocioBuit));
+/* Amb el service worker pel mig, page.route no veu la peticio: per aixo
+   aquesta prova va en un context propi amb els service workers bloquats. */
+const context4 = await navegador.newContext({ viewport: { width: 375, height: 667 }, serviceWorkers: 'block' });
+const p4 = await context4.newPage();
+const errors4 = [];
+p4.on('pageerror', (e) => errors4.push(String(e)));
+await p4.route('**/patrocinador.js', (ruta) => ruta.fulfill({
+  contentType: 'text/javascript',
+  body: 'var PATROCINADOR = {' +
+    'nom: "ADOX Fotowerke",' +
+    'url: "https://www.adox.de/",' +
+    'text: "Quimica i paper de cambra fosca.",' +
+    'productes: [{ nom: "ADOX Adonal", nota: "revelador 1+50", url: "https://www.adox.de/adonal" }]' +
+    '};'
+}));
+await p4.goto(URL_BASE, { waitUntil: 'load' });
+const peuPatro = await p4.evaluate(() => {
+  const p = document.getElementById('peu-patrocinador');
+  const a = p.querySelector('a');
+  return { text: p.textContent, href: a ? a.getAttribute('href') : null, amagat: p.className.indexOf('amagat') !== -1 };
+});
+comprova(peuPatro.text.indexOf('Amb el suport de') === 0 && peuPatro.href === 'https://www.adox.de/' && !peuPatro.amagat,
+  'la linia del peu surt amb el seu enllac: ' + JSON.stringify(peuPatro));
+await p4.click('#boto-ajustos');
+const panellPatro = await p4.evaluate(() => Array.from(document.querySelectorAll('#bloc-patrocinador .boto-patrocinador'))
+  .map((b) => ({ href: b.getAttribute('href'), text: b.textContent, h: Math.round(b.getBoundingClientRect().height) })));
+comprova(panellPatro.length === 2 && panellPatro[1].href === 'https://www.adox.de/adonal',
+  'el panell mostra el patrocinador i la recomanacio de producte: ' + JSON.stringify(panellPatro));
+comprova(panellPatro.every((b) => b.h >= 44), 'els enllacos del patrocinador fan 44 px o mes');
+comprova(errors4.length === 0, 'sense errors amb patrocinador: ' + JSON.stringify(errors4));
+await context4.close();
 
 console.log('8. Sense internet');
 const externes = peticions.filter((u) => !u.startsWith(URL_BASE) && !u.startsWith('data:') && !u.startsWith('blob:'));

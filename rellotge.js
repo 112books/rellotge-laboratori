@@ -64,7 +64,8 @@
     darrerEnter: -1
   };
 
-  var ajustos = { llum: 65, volum: 60, tic: 'finals' };
+  var ajustos = { llum: 65, volum: 60, tic: 'finals', avis: 'sempre' };
+  var avisVist = false;
   var aMida = { minuts: 1, segons: 0 };
   var control = { registre: [], quimica: {} };
 
@@ -108,7 +109,13 @@
     botoBuidaRegistre: document.getElementById('boto-buida-registre'),
     ajustosQuimica: document.getElementById('ajustos-quimica'),
     botoRestauraQuimica: document.getElementById('boto-restaura-quimica'),
-    blocDonacions: document.getElementById('bloc-donacions')
+    fonsAvis: document.getElementById('fons-avis'),
+    avis: document.getElementById('avis-avio'),
+    botoAvisEngega: document.getElementById('boto-avis-engega'),
+    botoAvisMai: document.getElementById('boto-avis-mai'),
+    blocDonacions: document.getElementById('bloc-donacions'),
+    blocPatrocinador: document.getElementById('bloc-patrocinador'),
+    peuPatrocinador: document.getElementById('peu-patrocinador')
   };
 
   /* ---------------------------------------------------------------
@@ -198,6 +205,7 @@
         if (typeof d.llum === 'number') { ajustos.llum = Math.max(15, Math.min(100, d.llum)); }
         if (typeof d.volum === 'number') { ajustos.volum = Math.max(0, Math.min(100, d.volum)); }
         if (d.tic === 'sempre' || d.tic === 'finals' || d.tic === 'mai') { ajustos.tic = d.tic; }
+        if (d.avis === 'sempre' || d.avis === 'mai') { ajustos.avis = d.avis; }
       }
     } catch (e) { /* dades espatllades: s'ignoren */ }
   }
@@ -215,9 +223,29 @@
     var opcions = el.panell.querySelectorAll('.boto-opcio');
     for (var i = 0; i < opcions.length; i++) {
       var val = opcions[i].getAttribute('data-tic');
-      if (val === ajustos.tic) { afegeixClasse(opcions[i], 'boto-opcio-actiu'); }
+      if (val === null) { val = opcions[i].getAttribute('data-avis'); }
+      var actiu = (val === ajustos.tic) || (val === ajustos.avis);
+      if (actiu) { afegeixClasse(opcions[i], 'boto-opcio-actiu'); }
       else { treuClasse(opcions[i], 'boto-opcio-actiu'); }
     }
+  }
+
+  /* ---------------------------------------------------------------
+     Avis de mode avio: una aplicacio web no pot silenciar els avisos
+     ni les trucades del telefon, per aixo abans d'engegar el compte
+     enrere es recorda de posar el dispositiu en mode avio.
+     --------------------------------------------------------------- */
+
+  function obreAvis() {
+    if (!el.avis) { return; }
+    treuClasse(el.avis, 'amagat');
+    if (el.fonsAvis) { treuClasse(el.fonsAvis, 'amagat'); }
+  }
+
+  function tancaAvis() {
+    if (!el.avis) { return; }
+    afegeixClasse(el.avis, 'amagat');
+    if (el.fonsAvis) { afegeixClasse(el.fonsAvis, 'amagat'); }
   }
 
   /* ---------------------------------------------------------------
@@ -521,6 +549,94 @@
     }
   }
 
+  /* Patrocinador principal (nivell Gold): si PATROCINADOR.nom es buit,
+     no surt res ni al peu ni al panell d'ajustos. Els enllacos son
+     normals: no es demana res a la xarxa fins que algu els toca. */
+  function enllacPatrocinador(classe, nom, nota, url) {
+    var a = document.createElement('a');
+    a.className = classe;
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    var fort = document.createElement('strong');
+    fort.textContent = nom;
+    a.appendChild(fort);
+    if (nota) {
+      var petit = document.createElement('span');
+      petit.textContent = nota;
+      a.appendChild(petit);
+    }
+    return a;
+  }
+
+  function pintaPatrocinador() {
+    if (typeof PATROCINADOR === 'undefined' || !PATROCINADOR) { return; }
+    if (!PATROCINADOR.nom) { return; }
+
+    var p = PATROCINADOR;
+    var nom = String(p.nom);
+    var url = p.url ? String(p.url) : '';
+
+    /* peu de l'aplicacio: una linia discreta, en vermell */
+    if (el.peuPatrocinador) {
+      el.peuPatrocinador.innerHTML = '';
+      el.peuPatrocinador.appendChild(document.createTextNode('Amb el suport de '));
+      if (url) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = nom;
+        el.peuPatrocinador.appendChild(a);
+      } else {
+        el.peuPatrocinador.appendChild(document.createTextNode(nom));
+      }
+      treuClasse(el.peuPatrocinador, 'amagat');
+    }
+
+    /* panell d'ajustos */
+    if (!el.blocPatrocinador) { return; }
+    el.blocPatrocinador.innerHTML = '';
+
+    var titol = document.createElement('p');
+    titol.className = 'ajust-nom ajust-titol';
+    titol.textContent = 'Amb el suport de';
+    el.blocPatrocinador.appendChild(titol);
+
+    var capcalera = document.createElement('p');
+    capcalera.className = 'patrocinador-nom';
+    capcalera.textContent = nom;
+    el.blocPatrocinador.appendChild(capcalera);
+
+    if (p.text) {
+      var text = document.createElement('p');
+      text.className = 'patrocinador-text';
+      text.textContent = String(p.text);
+      el.blocPatrocinador.appendChild(text);
+    }
+
+    if (url) {
+      el.blocPatrocinador.appendChild(
+        enllacPatrocinador('boto boto-patrocinador', nom, 'Visita la seva web', url));
+    }
+
+    var productes = p.productes || [];
+    for (var i = 0; i < productes.length; i++) {
+      var prod = productes[i];
+      if (!prod || !prod.nom) { continue; }
+      if (prod.url) {
+        el.blocPatrocinador.appendChild(
+          enllacPatrocinador('boto boto-patrocinador', String(prod.nom),
+            prod.nota ? String(prod.nota) : '', String(prod.url)));
+      } else {
+        var senseEnllac = document.createElement('p');
+        senseEnllac.className = 'patrocinador-text';
+        senseEnllac.textContent = String(prod.nom) + (prod.nota ? ' \u00b7 ' + String(prod.nota) : '');
+        el.blocPatrocinador.appendChild(senseEnllac);
+      }
+    }
+  }
+
   /* ---------------------------------------------------------------
      Pintar la interficie
      --------------------------------------------------------------- */
@@ -815,11 +931,17 @@
     pintaPantalla();
   }
 
-  function inicia() {
+  function inicia(saltAvis) {
     if (estat.alarma) { aturaAlarma(); return; }
     if (estat.actiu) { atura(); return; }
     if (estat.restant <= 0.05) { estat.restant = estat.durada; }
     if (estat.durada <= 0) { return; }
+    if (saltAvis !== true && ajustos.avis === 'sempre' && !avisVist) {
+      obreAvis();
+      return;
+    }
+    avisVist = true;
+    tancaAvis();
     So.desbloqueja();
     estat.actiu = true;
     estat.darrerEnter = Math.ceil(estat.restant);
@@ -923,6 +1045,32 @@
           desaAjustos();
         };
       })(opcions[i]);
+    }
+
+    if (el.botoAvisEngega) {
+      el.botoAvisEngega.onclick = function () {
+        tancaAvis();
+        inicia(true);
+      };
+    }
+    if (el.botoAvisMai) {
+      el.botoAvisMai.onclick = function () {
+        ajustos.avis = 'mai';
+        desaAjustos();
+        aplicaAjustos();
+        tancaAvis();
+        inicia(true);
+      };
+    }
+    var botonsAvis = el.panell.querySelectorAll('[data-avis]');
+    for (var a = 0; a < botonsAvis.length; a++) {
+      (function (boto) {
+        boto.onclick = function () {
+          ajustos.avis = boto.getAttribute('data-avis');
+          aplicaAjustos();
+          desaAjustos();
+        };
+      })(botonsAvis[a]);
     }
 
     el.botoRestauraQuimica.onclick = restauraLimitsQuimica;
@@ -1060,6 +1208,7 @@
     pintaRegistre();
     pintaAjustosQuimica();
     pintaDonacions();
+    pintaPatrocinador();
     pintaReguladors();
     connecta();
     aplicaAjustos();

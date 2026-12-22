@@ -5,6 +5,9 @@
 node_modules/
 package-lock.json
 
+# Script local de deploy (conte el host del servidor)
+eines/*.local.sh
+
 # Fitxers del sistema
 .DS_Store
 *.swp

@@ -16,7 +16,9 @@
   projecte a linuxbcn.com, on són les instruccions i les descàrregues.
 - Pàgina del projecte a LinuxBCN.com, en català i anglès, amb captures de
   pantalla i l'apartat de col·laboració per a fabricants.
-- Proves de navegador ampliades (40 comprovacions).
+- **Dreceres** de la icona instal·lada (mantenir premut): Revelat RC, Bany
+  d'atur i Cicle RC (`index.html#atur` i semblants).
+- Proves de navegador ampliades (43 comprovacions).
 
 ## 1.0.0 (fase 1)
 

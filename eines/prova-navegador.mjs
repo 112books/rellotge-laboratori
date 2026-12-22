@@ -168,6 +168,14 @@ try {
 }
 await context.setOffline(false);
 
+console.log('8b. Dreceres (#atur)');
+const p3 = await context.newPage();
+await p3.goto(URL_BASE + 'index.html#atur', { waitUntil: 'load' });
+const ambDrecera = await p3.textContent('#pantalla-temps');
+comprova(ambDrecera === '00:30', 'la drecera #atur arrenca amb 00:30 (' + ambDrecera + ')');
+comprova((await p3.textContent('#etiqueta-bany')).indexOf('atur') !== -1, 'la drecera posa el nom del bany');
+await p3.close();
+
 await context.close();
 
 console.log('9. Versio d\'un sol fitxer');

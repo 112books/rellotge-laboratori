@@ -797,6 +797,10 @@ input[type="range"]::-moz-range-thumb {
 </head>
 <body>
 
+<noscript>
+  <p style="padding:14px;color:#ff6b60;font-family:monospace">Aquest rellotge necessita JavaScript activat per funcionar.</p>
+</noscript>
+
 <div id="aplicacio">
 
   <header id="capcalera">
@@ -2321,6 +2325,15 @@ var Vigilancia = (function () {
     } catch (e) { /* navegadors vells: la pagina funciona igualment */ }
   }
 
+  /* Dreceres de la icona (manifest): index.html#revelat-rc, #atur, #cicle-rc */
+  function llegeixDrecera() {
+    var hash = (window.location.hash || '').replace(/^#/, '');
+    if (!hash) { return false; }
+    if (cercaPreset(hash)) { seleccionaPreset(hash); return true; }
+    if (cercaCicle(hash)) { seleccionaCicle(hash); return true; }
+    return false;
+  }
+
   function init() {
     carregaAjustos();
     carregaControl();
@@ -2333,7 +2346,7 @@ var Vigilancia = (function () {
     pintaReguladors();
     connecta();
     aplicaAjustos();
-    seleccionaPreset('revelat-rc');
+    if (!llegeixDrecera()) { seleccionaPreset('revelat-rc'); }
     
   }
 

@@ -1021,6 +1021,15 @@
     } catch (e) { /* navegadors vells: la pagina funciona igualment */ }
   }
 
+  /* Dreceres de la icona (manifest): index.html#revelat-rc, #atur, #cicle-rc */
+  function llegeixDrecera() {
+    var hash = (window.location.hash || '').replace(/^#/, '');
+    if (!hash) { return false; }
+    if (cercaPreset(hash)) { seleccionaPreset(hash); return true; }
+    if (cercaCicle(hash)) { seleccionaCicle(hash); return true; }
+    return false;
+  }
+
   function init() {
     carregaAjustos();
     carregaControl();
@@ -1033,7 +1042,7 @@
     pintaReguladors();
     connecta();
     aplicaAjustos();
-    seleccionaPreset('revelat-rc');
+    if (!llegeixDrecera()) { seleccionaPreset('revelat-rc'); }
     registraServiceWorker();
   }
 

@@ -10,6 +10,26 @@
   "orientation": "any",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "shortcuts": [
+    {
+      "name": "Revelat paper RC (1 min)",
+      "short_name": "Revelat RC",
+      "url": "./index.html#revelat-rc",
+      "icons": [{ "src": "icones/icona-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Bany d'atur (30 s)",
+      "short_name": "Atur",
+      "url": "./index.html#atur",
+      "icons": [{ "src": "icones/icona-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Cicle paper RC",
+      "short_name": "Cicle RC",
+      "url": "./index.html#cicle-rc",
+      "icons": [{ "src": "icones/icona-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     {
       "src": "icones/icona-192.png",

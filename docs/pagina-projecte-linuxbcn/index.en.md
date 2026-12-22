@@ -4,11 +4,11 @@ seo_title: "Darkroom Timer: a red safelight timer for darkrooms | LinuxBCN"
 slug: "rellotge-laboratori"
 weight: 4
 year: 2026
-date: 2026-01-10
+date: 2026-12-22
 client: "own project"
 sector: "photography"
 description: "A darkroom timer with a red safelight interface for developing photographic paper. Works offline and on old iPads. Free software."
-lastmod: "2026-01-10"
+lastmod: "2026-12-22"
 draft: false
 serveis: ["aplicacio-web", "cas-propi"]
 web: "https://112books.github.io/rellotge-laboratori/"

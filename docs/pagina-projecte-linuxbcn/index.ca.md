@@ -4,11 +4,11 @@ seo_title: "Rellotge de laboratori: rellotge de cambra fosca amb llum vermella |
 slug: "rellotge-laboratori"
 weight: 4
 year: 2026
-date: 2026-01-10
+date: 2026-12-22
 client: "projecte propi"
 sector: "fotografia"
 description: "Rellotge de cambra fosca amb llum vermella per al revelat de paper fotogràfic. Funciona sense internet i també en iPads vells. Programari lliure."
-lastmod: "2026-01-10"
+lastmod: "2026-12-22"
 draft: false
 serveis: ["aplicacio-web", "cas-propi"]
 web: "https://112books.github.io/rellotge-laboratori/"

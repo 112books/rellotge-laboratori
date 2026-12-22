@@ -4,11 +4,11 @@ seo_title: "Rellotge de laboratorio: temporizador de cuarto oscuro con luz roja 
 slug: "rellotge-laboratori"
 weight: 4
 year: 2026
-date: 2026-01-10
+date: 2026-12-22
 client: "proyecto propio"
 sector: "fotografía"
 description: "Temporizador de cuarto oscuro con luz roja para revelar papel fotográfico. Funciona sin internet y también en iPads antiguos. Software libre."
-lastmod: "2026-01-10"
+lastmod: "2026-12-22"
 draft: true
 serveis: ["aplicacio-web", "cas-propi"]
 web: "https://112books.github.io/rellotge-laboratori/"

@@ -1,3 +1,5 @@
+<img src="icones/logo.svg" width="72" height="72" alt="Logo: un rellotge d'arena amb forma de matràs">
+
 # Rellotge de laboratori
 
 **Rellotge de cambra fosca amb llum vermella per al revelat de paper fotogràfic.**
@@ -34,8 +36,10 @@ sense cobertura.
 - **Control horari**: registre de tots els banys amb data i durada, exportable
   a CSV, i **comptadors de consum** de revelador, atur i fixador amb avís
   quan la dissolució està esgotada.
-- **Ajustos**: lluminositat (15–100 %), volum de l'alarma i tic per segon.
-  Tot es desa al navegador.
+- **Ajustos**: lluminositat (15–100 %), volum de l'alarma, tic per segon i
+  límits de química. Tot es desa al navegador.
+- **Pantalla encesa**: mentre el rellotge corre intenta que l'aparell no es
+  posi en repòs (Screen Wake Lock o, en iOS vell, un vídeo en bucle).
 - **Funciona sense internet**: service worker, PWA instal·lable i una versió
   d'un sol fitxer HTML per portar en un USB.
 - **Compatible amb iOS 9** i amb pantalles de 320 px.
@@ -91,20 +95,21 @@ del revelador que facis servir. Per canviar-los, edita `PRESETS` a
 
 ## Consum de química
 
-Quan un bany s'acaba, el rellotge l'apunta al registre i suma un ús al
-comptador que li correspon. Els límits de partida són orientatius per a
-1 litre de dissolució de treball:
+Quan un bany s'acaba, el rellotge l'apunta al registre i suma una còpia al
+comptador que li correspon. Els límits de partida són els que recomana el
+fabricant per a 1 litre de dissolució de treball i còpies de 20×25 cm
+(fitxes d'ILFORD):
 
-| Química | Usos | Minuts |
+| Química | Recomanació | Còpies per litre |
 |---|---|---|
-| Revelador | 20 | 90 |
-| Atur | 40 | 120 |
-| Fixador | 30 | 120 |
+| Revelador | ILFORD MULTIGRADE 1+9 | 100 |
+| Atur | ILFORD ILFOSTOP 1+19 | 60 (paper RC) |
+| Fixador | ILFORD RAPID FIXER 1+4 | 40 |
 
 Quan un comptador arriba al límit la fitxa es posa vermella i avisa
-*d'Esgotat, cal renovar*. El botó **Renova** posa el comptador a zero i
-apunta la renovació al registre. Els límits es poden canviar a `QUIMICA`,
-dins de `rellotge.js`.
+*d'Esgotada, cal renovar*. El botó **Renova** posa el comptador a zero i
+apunta la renovació al registre. Els límits **es poden canviar** des del
+panell d'ajustos (o amb el botó de restaurar els valors recomanats).
 
 ## Privacitat
 
@@ -169,10 +174,14 @@ cap dependència externa i només negre i vermell. Són a [CLAUDE.md](CLAUDE.md)
 - Els comptadors de química són orientatius: no substitueixen el control
   visual de la solució.
 
-## Patrocini
+## Donacions i patrocini
 
-Si et fa servei, mira [SPONSOR.md](SPONSOR.md): hi ha com donar suport al
-projecte i com patrocinar-lo si tens un negoci de fotografia.
+- **Donacions**: "convida'm a un xupito de Rodinal". Des del panell d'ajustos
+  de l'aplicació o a [GitHub Sponsors](https://github.com/sponsors/112books).
+  Les vies actives es configuren a `donacions.js`.
+- **Marques i botigues**: [SPONSOR.md](SPONSOR.md) explica com col·laborar-hi,
+  amb una aportació econòmica o **donant material a [Llumàtics](https://llumatics.com/)**
+  per als seus tallers.
 
 ## Llicència
 

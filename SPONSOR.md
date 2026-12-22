@@ -32,11 +32,35 @@ fa servir.
 No hi ha publicitat a la interfície: el peu de l'aplicació és l'únic lloc on
 apareixeria un nom, i ha de ser discret.
 
-## Com donar suport
+## Donacions: convida'm a un chupito de Rodinal
+
+Si et fa servei, la via més directa és una **donació** des del panell
+d'ajustos de l'aplicació o aquí:
 
 - **GitHub Sponsors:** https://github.com/sponsors/112books
-- **Contacte:** https://linuxbcn.com/ca/contacte/ (o respon a l'issue del
-  repositori que més t'agradi obrir)
+- Altres vies (Bizum, Ko-fi, PayPal) s'activen a `donacions.js` quan hi són.
+
+Es fa servir per pagar hores de proves en aparells vells i mantenir el
+projecte viu.
+
+## Col·laboració de marques: diners o material
+
+Als **fabricants i distribuïdors** de fotografia analògica (química de
+laboratori, paper fotogràfic, cubetes, material de cambra fosca) els oferim
+dues maneres de col·laborar:
+
+1. **Aportació econòmica** (20–30 €/mes o puntual) per mantenir el
+   desenvolupament.
+2. **Donació de material** (química, paper, cubetes, accessoris) que es fa
+   arribar a **[Llumàtics](https://llumatics.com/)**, el projecte d'educació i
+   fotografia analògica amb qui treballem, per als seus tallers.
+
+A canvi: nom o logotip a la pàgina del projecte de linuxbcn.com, al
+`SPONSOR.md` i una línia discreta al peu de l'aplicació (**en vermell**, per
+no vetllar el paper). Sense exclusivitats ni canvis de llicència: el projecte
+continua essent MIT.
+
+Contacte: https://linuxbcn.com/ca/contacte/
 
 ## Candidats a patrocinador
 
@@ -49,7 +73,8 @@ gratuïta per als seus clients, feta en català i anglès.
 
 | Marca / entitat | Per què encaixa |
 |---|---|
-| Harman / ILFORD PHOTO (ilfordphoto.com) | Referència en paper RC i fibra; té taules de revelat i guies de rentat |
+| Harman / ILFORD PHOTO (ilfordphoto.com) | Referència en paper RC i fibra. **Tenen l'"ILFORD Photo Analogue Community Grant"**, un programa d'ajudes a projectes comunitaris de fotografia analògica: és la primera porta on trucar |
+| AP Photo Industries (apphoto.es) | Fabricant **espanyol** d'accessoris de cambra fosca: el contacte més proper i amb menys fricció |
 | ADOX (adox.de) | Paper i química de cambra fosca; discurs de proximitat i artesania |
 | Fotoimpex (fotoimpex.de) | Botiga i distribuïdora europea de química i paper |
 | ARS-IMAGO / Bellini (ars-imago.com) | Química europea (reveladors i fixadors) i botiga de referència |

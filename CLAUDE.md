@@ -13,7 +13,8 @@ obeir també en iPads i iPhones vells.
 
 - Repositori: `112books/rellotge-laboratori`
 - Demo: https://112books.github.io/rellotge-laboratori/
-- Pàgina del projecte: https://linuxbcn.com/ca/projectes/rellotge-laboratori/ (en preparació)
+- Pàgina del projecte: https://linuxbcn.com/ca/projectes/rellotge-laboratori/
+  (al web de linuxbcn: `content/projectes/rellotge-laboratori/`, en català i anglès)
 - Llicència: MIT
 
 ## Regles que no es poden trencar
@@ -31,6 +32,9 @@ obeir també en iPads i iPhones vells.
 4. **Cap dependència externa en temps d'execució.** Ni CDN, ni tipografies
    remotes, ni analítica. L'aplicació ha de poder obrir-se des d'un fitxer
    local o un USB.
+   **I cap enllaç a GitHub dins de l'aplicació**: l'única adreça externa que
+   hi surt és la pàgina del projecte a linuxbcn.com (al peu i al panell
+   d'ajustos). Les instruccions i les descàrregues viuen en aquella pàgina.
 5. **Àrees tàctils de 44 px com a mínim** i contrast suficient (les xifres
    principals fan uns 5,9:1 sobre negre).
 6. Els textos de la interfície són en **català**.
@@ -42,12 +46,16 @@ index.html                 aplicació (punt d'entrada)
 estil.css                  estil de cambra fosca (vermell sobre negre)
 rellotge.js                lògica: rellotge, cicles, registre, ajustos
 sons.js                    motor de so (Web Audio + WAV incrustat de reserva)
+donacions.js               configuració de les vies de donació (nomes surten les que tenen url)
+vigilancia.js              pantalla encesa: Screen Wake Lock + video en bucle de reserva
 sw.js                      service worker: memòria cau fora de línia
 manifest.json              manifest PWA (instal·lar a la pantalla d'inici)
 icones/                    icones PNG generades (180, 192, 512, maskable)
 dist/rellotge-laboratori.html   versió d'un sol fitxer, tot en línia
 eines/                     scripts de suport (servidor local, icones, dist, proves)
-docs/pagina-projecte-linuxbcn.md   esborrany de la pagina del projecte a linuxbcn.com
+docs/captures/             captures de pantalla per a la pagina del projecte
+docs/pagina-projecte-linuxbcn/   copia de la pagina del projecte (index.ca.md i index.en.md)
+icones/logo.svg            logo: rellotge d'arena amb forma de matras
 ICONES i documents: INSTAL-LACIO.md, INSTALL.en.md, README.md, README.en.md,
 SPONSOR.md, CHANGELOG.md, LICENCIA
 ```
@@ -90,6 +98,9 @@ cal regenerar `dist/` abans de fer el commit.**
 - `So` (a `sons.js`) genera tons amb Web Audio i, si no n'hi ha, reprodueix
   un WAV en base64. L'àudio es desbloqueja al primer toc de la pantalla
   (ho exigeix iOS).
+- `Vigilancia` (a `vigilancia.js`) intenta que la pantalla no s'apagui: fa
+  servir el Screen Wake Lock si existeix i, en iOS vell (que no en té), un
+  video negre d'1,6 kB en bucle, que és el truc que funciona allà.
 - Els ajustos (llum, volum, tic) i el control horari es guarden a
   `localStorage` amb les claus `rellotge-laboratori-ajustos` i
   `rellotge-laboratori-control`. No surt cap dada de l'aparell.
@@ -98,19 +109,31 @@ cal regenerar `dist/` abans de fer el commit.**
 
 - `PRESETS` i `CICLES` (a `rellotge.js`): temps preestablerts. Per afegir-ne
   un, amplia la llista i, si esgota química, enllaça'l a `quimicaDelPreset()`.
-- `QUIMICA`: límits orientatius per a 1 litre de dissolució de treball
-  (revelador 20 usos / 90 min, atur 40 / 120, fixador 30 / 120).
+- `QUIMICA`: valors per defecte recomanats pel fabricant, per a 1 litre de
+  dissolució de treball i còpies de 20x25 cm (fonts: fitxes d'ILFORD):
+  revelador 100 (MULTIGRADE 1+9), atur 60 (ILFOSTOP 1+19), fixador 40
+  (RAPID FIXER 1+4). Es guarden a `control.quimica[id].limit` i es poden
+  canviar des del panell d'ajustos (o amb el botó de restaurar).
+- Les donacions es configuren a `donacions.js` (`DONACIONS.metode`): les que
+  tenen la `url` buida no surten enlloc.
 - El registre desa un màxim de 200 entrades (`MAX_REGISTRE`).
+
+## Publicar els canvis
+
+1. `node eines/prova-navegador.mjs` ha de dir "tot correcte".
+2. `git push origin main`: GitHub Pages publica sol (branca `main`, arrel).
+3. Si canvia el text de la pàgina del projecte, cal copiar
+   `docs/pagina-projecte-linuxbcn/` i `docs/captures/` al web de linuxbcn.
 
 ## Full de ruta (fase 2)
 
 - Traducció de la interfície a l'anglès (ara els textos són dins de
   `index.html` i `rellotge.js`, caldrà extreure'ls a un diccionari).
-- Límit de química editable des del panell d'ajustos.
-- Pàgina del projecte a linuxbcn.com i enllaç des de la fitxa del projecte.
-- Cerca de patrocinadors: vegeu `SPONSOR.md`.
+- Contactar les marques col·laboradores (document privat, fora d'aquest
+  repositori: `linuxbcn-2026/privat/projectes/rellotge-laboratori/`).
 - Compartir el registre entre dispositius (ara és local al navegador).
 - Mode "sessió de revelat" amb comptador de còpies.
+- Botons per editar el límit de química també des de la targeta mateixa.
 
 ## Estil de treball
 

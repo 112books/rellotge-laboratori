@@ -1,3 +1,5 @@
+<img src="icones/logo.svg" width="72" height="72" alt="Logo: an hourglass shaped like a lab flask">
+
 # Darkroom Timer (Rellotge de laboratori)
 
 **A darkroom timer with a red safelight interface, for developing photographic
@@ -33,8 +35,10 @@ basement with no signal.
 - **Usage log**: every bath is recorded with date and duration, exportable to
   CSV, plus **chemistry counters** for developer, stop bath and fixer that
   warn you when the working solution is exhausted.
-- **Settings**: brightness (15–100 %), alarm volume and per-second tick.
-  Everything is stored in the browser.
+- **Settings**: brightness (15–100 %), alarm volume, per-second tick and the
+  chemistry limits. Everything is stored in the browser.
+- **Screen stays awake**: while the timer runs it asks the device not to
+  sleep (Screen Wake Lock, or a looping video on old iOS).
 - **Works offline**: service worker, installable PWA and a single-file HTML
   version to carry on a USB stick.
 - **iOS 9 friendly** and usable on 320 px screens.
@@ -89,19 +93,20 @@ custom time controls).
 
 ## Chemistry usage
 
-When a bath finishes, the timer logs it and adds one use to the matching
-counter. The default limits are rough figures for 1 litre of working
-solution:
+When a bath finishes, the timer logs it and adds one print to the matching
+counter. The default limits are the manufacturer's recommendations for
+1 litre of working solution and 20×25 cm prints (ILFORD data sheets):
 
-| Chemistry | Uses | Minutes |
+| Chemistry | Recommendation | Prints per litre |
 |---|---|---|
-| Developer | 20 | 90 |
-| Stop bath | 40 | 120 |
-| Fixer | 30 | 120 |
+| Developer | ILFORD MULTIGRADE 1+9 | 100 |
+| Stop bath | ILFORD ILFOSTOP 1+19 | 60 (RC paper) |
+| Fixer | ILFORD RAPID FIXER 1+4 | 40 |
 
-When a counter hits its limit the card turns red and warns
-*exhausted, needs renewing*. The **Renova** (renew) button resets the counter
-and logs the renewal. Limits live in `QUIMICA` inside `rellotge.js`.
+When a counter hits its limit the card turns red and warns *exhausted, needs
+renewing*. The **Renova** (renew) button resets the counter and logs the
+renewal. The limits **can be changed** in the settings panel (or restored to
+the recommended values with one button).
 
 ## Privacy
 
@@ -164,11 +169,14 @@ external dependencies, and black and red only. See [CLAUDE.md](CLAUDE.md).
 - Chemistry counters are estimates; they do not replace looking at your
   solution.
 
-## Sponsorship
+## Donations and sponsorship
 
-If this is useful to you, see [SPONSOR.md](SPONSOR.md) (Catalan/Spanish
-friendly): how to support the project, and how to sponsor it if you run a
-photography business.
+- **Donations**: "buy me a shot of Rodinal", from the app's settings panel or
+  via [GitHub Sponsors](https://github.com/sponsors/112books). The active
+  channels are configured in `donacions.js`.
+- **Brands and shops**: [SPONSOR.md](SPONSOR.md) explains how to collaborate,
+  with funding or by **donating material to [Llumàtics](https://llumatics.com/)**
+  for their workshops.
 
 ## License
 

@@ -82,9 +82,10 @@ files.
 - **Silent mode:** if the iPad or iPhone has its silent switch on, the alarm
   may be muted. Turn it off or raise the volume with the side buttons.
 - **Screen on:** while the timer runs, the app asks for a screen lock where
-  the browser allows it (recent Chrome, Edge, Firefox). iPad Safari does not
-  allow it yet: set auto-lock to *Never* in
-  *Settings → Display & Brightness → Auto-Lock*.
+  the browser allows it (Chrome, Edge, Firefox and Safari 16.4 or later). On
+  an iPad or iPhone with an older iOS, where that does not exist, it falls
+  back to another trick (a looping video) which usually works too. If not, set
+  auto-lock to *Never* in *Settings → Display & Brightness → Auto-Lock*.
 - **Do not close the app:** in the background iOS pauses the countdown. When
   you return it recalculates from the clock and is accurate, but the alarm may
   ring late.

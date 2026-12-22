@@ -1,5 +1,23 @@
 # Canvis
 
+## 1.1.0
+
+- **Logo propi**: un rellotge d'arena amb forma de matràs de laboratori
+  (`icones/logo.svg`), a la capçalera, a les icones de l'aplicació i a la
+  pàgina del projecte.
+- **Pantalla encesa**: `vigilancia.js` fa servir el Screen Wake Lock quan hi
+  és i, en iOS vell, un vídeo negre en bucle (el truc que hi funciona).
+- **Límits de química editables** des del panell d'ajustos, amb els valors
+  recomanats pel fabricant per defecte (ILFORD MULTIGRADE 1+9: 100 còpies;
+  ILFOSTOP 1+19: 60; RAPID FIXER 1+4: 40) i botó per restaurar-los.
+- **Donacions**: bloc "Convida'm a un xupito de Rodinal" al panell d'ajustos,
+  configurable a `donacions.js`.
+- L'aplicació ja **no enllaça a GitHub ni al ZIP**: només a la pàgina del
+  projecte a linuxbcn.com, on són les instruccions i les descàrregues.
+- Pàgina del projecte a LinuxBCN.com, en català i anglès, amb captures de
+  pantalla i l'apartat de col·laboració per a fabricants.
+- Proves de navegador ampliades (40 comprovacions).
+
 ## 1.0.0 (fase 1)
 
 - Rellotge de cambra fosca amb pantalla gran (`26vmin`), barra de progrés i

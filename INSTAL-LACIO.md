@@ -85,9 +85,11 @@ fitxers estàtics.
 - **Mode silenciós:** si l'iPad o l'iPhone té l'interruptor de silenci, el so
   pot quedar mut. Treu-lo o apuja el volum amb els botons.
 - **Pantalla encesa:** mentre el rellotge corre, l'aplicació demana el bloqueig
-  de pantalla si el navegador ho permet (Chrome, Edge, Firefox recents). El
-  Safari de l'iPad encara no ho permet: apuja el temps de bloqueig automàtic
-  a *Ajustos → Pantalla i brillantor → Bloqueig automàtic → Mai*.
+  de pantalla si el navegador ho permet (Chrome, Edge, Firefox i Safari 16.4 o
+  posterior). En un iPad o iPhone amb un iOS més vell, on aquesta funció no
+  existeix, fa servir un altre truc (un vídeo en bucle) que normalment també
+  ho aconsegueix. Si no, apuja el temps de bloqueig automàtic a
+  *Ajustos → Pantalla i brillantor → Bloqueig automàtic → Mai*.
 - **No tanquis l'aplicació:** si la poses en segon pla, iOS atura el compte
   enrere. En tornar es recalcula amb l'hora i és exacte, però l'alarma pot
   sonar tard.

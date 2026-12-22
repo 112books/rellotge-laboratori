@@ -11,3 +11,6 @@ eines/*.local.sh
 # Fitxers del sistema
 .DS_Store
 *.swp
+
+# Tauler de control privat (no s'ha de publicar)
+.board/

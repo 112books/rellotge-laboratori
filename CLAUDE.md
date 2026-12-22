@@ -77,6 +77,8 @@ python3 eines/fes-dist.py       # regenera dist/rellotge-laboratori.html
 python3 eines/fes-icones.py     # regenera les icones (requereix Pillow)
 npm install && npx playwright install chromium
 node eines/prova-navegador.mjs  # proves de navegador (9 blocs, tot ha de dir ok)
+node eines/prova-en-linia.mjs   # comprova la web publicada a GitHub Pages
+node eines/fes-captures.mjs     # refa les captures de pantalla del projecte
 ```
 
 Les proves fan servir el rellotge simulat de Playwright (`page.clock`), per

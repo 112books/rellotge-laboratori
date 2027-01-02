@@ -174,10 +174,10 @@ external dependencies, and black and red only. See [CLAUDE.md](CLAUDE.md).
 
 ## Donations and sponsorship
 
-- **Donations**: "buy me a shot of Rodinal", from the app's settings panel:
-  **Bizum** (Spain) on +34 687 836 757 or
-  [GitHub Sponsors](https://github.com/sponsors/112books). The active channels
-  are configured in `donacions.js`.
+- **Donations**: "buy me a shot of Rodinal". From the app's settings panel
+  you write to the [contact page](https://linuxbcn.com/ca/contacte/) and we
+  tell you how: the Bizum number is never published in plain text anywhere.
+  The active channels are configured in `donacions.js`.
 - **Brands and shops**: [SPONSOR.md](SPONSOR.md) explains how to collaborate,
   with funding or by **donating material to [Llumàtics](https://llumatics.com/)**
   for their workshops.

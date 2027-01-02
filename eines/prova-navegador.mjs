@@ -164,11 +164,15 @@ const avisActiu = await pagina.evaluate(() => {
 comprova(avisActiu, 'el botó de l\'avís queda marcat en triar-lo');
 await pagina.click('[data-avis="sempre"]');
 comprova(donacions >= 1, 'el bloc de donacions surt amb ' + donacions + ' via(es)');
-const bizum = await pagina.evaluate(() => {
-  const n = document.querySelector('#bloc-donacions .dada-numero');
-  return n ? n.textContent : null;
+const donacionsBloc = await pagina.evaluate(() => {
+  const b = document.getElementById('bloc-donacions');
+  const enllacos = Array.from(b.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+  return { text: b.textContent, enllacos: enllacos };
 });
-comprova(bizum === '+34 687 836 757', 'la dada de Bizum es veu sencera: ' + bizum);
+comprova(donacionsBloc.text.indexOf('687') === -1 && donacionsBloc.text.indexOf('836') === -1,
+  'el telefon de Bizum no surt enlloc de l\'aplicacio');
+comprova(donacionsBloc.enllacos.some((h) => h.indexOf('contacte') !== -1),
+  'la donacio es demana per la pagina de contacte: ' + JSON.stringify(donacionsBloc.enllacos));
 const enllacosExterns = await pagina.evaluate(() => Array.from(document.querySelectorAll('#aplicacio a')).map((a) => a.getAttribute('href')));
 comprova(enllacosExterns.every((h) => h.indexOf('github.com') === -1),
   'cap enllaç a GitHub dins de l\'aplicació: ' + JSON.stringify(enllacosExterns));

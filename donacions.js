@@ -5,36 +5,29 @@
    buida, aquell metode no apareix enlloc.
 
    Per activar-ne un, omple la url. Per exemple:
-     https://github.com/sponsors/112books
      https://ko-fi.com/EL-TEU-NOM
      https://www.paypal.me/EL-TEU-NOM
      https://www.buymeacoffee.com/EL-TEU-NOM
-   Per a Bizum o transferencia, posa la url buida i omple la nota amb
-   les dades que vulguis fer publiques.
+     https://github.com/sponsors/EL-TEU-COMPTE
+
+   El telefon no es publica mai en text pla, ni aqui ni en cap captura:
+   qui vulgui donar escriu des de la pagina de contacte i li expliquem
+   com fer-ho (Bizum o transferencia). Per aixo el metode que surt és el
+   de contacte.
    ------------------------------------------------------------------ */
 
 var DONACIONS = {
   titol: 'Convida\u2019m a un chupito de Rodinal',
   text: 'El rellotge és lliure i gratuït i es manté amb temps voluntari. ' +
-        'Si t\u2019ha estalviat una còpia o una estona a la cambra fosca, ' +
-        'pots convidar-me a un chupito de Rodinal: es fa servir per pagar hores ' +
-        'de proves en aparells vells i per mantenir el projecte viu.',
+        'Si t\u2019ha estalviat una còpia o una estona a la cambra fosca i vols ' +
+        'contribuir a pagar les hores de proves en aparells vells, escriu-nos ' +
+        'i t\u2019expliquem com fer-ho: les dades no es publiquen aquí.',
   metode: [
     {
-      id: 'github',
-      nom: 'GitHub Sponsors',
-      url: 'https://github.com/sponsors/112books',
-      nota: 'Puntual o mensual, amb targeta'
-    },
-    {
-      id: 'bizum',
-      nom: 'Bizum',
-      url: '',
-      /* Bizum no te enllac: es fa des de l'app del banc amb el numero.
-         Els trossos es junten al pintar, perque els cercadors automatics
-         de telefons no l'engoleixin dels fitxers publics. */
-      dada: ['+34', '687', '836', '757'].join(' '),
-      nota: 'des del teu banc'
+      id: 'contacte',
+      nom: 'Escriu-nos',
+      url: 'https://linuxbcn.com/ca/contacte/',
+      nota: 'et diem com fer-ho'
     },
     {
       id: 'paypal',

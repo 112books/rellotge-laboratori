@@ -41,6 +41,11 @@ obeir també en iPads i iPhones vells.
 5. **Àrees tàctils de 44 px com a mínim** i contrast suficient (les xifres
    principals fan uns 5,9:1 sobre negre).
 6. Els textos de la interfície són en **català**.
+7. **El telèfon no es publica mai en text pla.** Ni a l'aplicació, ni als
+   documents, ni a les captures de pantalla. Qui vulgui donar escriu des de
+   la pàgina de contacte de linuxbcn.com i allà s'ho expliquem. Per això a
+   `eines/fes-captures.mjs` el bloc de donacions s'amaga abans de fer la
+   captura de la química.
 
 ## Estructura
 
@@ -130,7 +135,8 @@ cal regenerar `dist/` abans de fer el commit.**
   (RAPID FIXER 1+4). Es guarden a `control.quimica[id].limit` i es poden
   canviar des del panell d'ajustos (o amb el botó de restaurar).
 - Les donacions es configuren a `donacions.js` (`DONACIONS.metode`): les que
-  tenen la `url` buida no surten enlloc.
+  tenen la `url` buida no surten enlloc. La que surt per defecte és la de la
+  pàgina de contacte: el número de Bizum no hi és i no s'hi ha de posar.
 - El patrocinador principal es configura a `patrocinador.js` (`nom`, `url`,
   `text`, `productes`). El nivell Gold del patrocini és l'únic que surt dins
   l'aplicació; els nivells i els preus són a `SPONSOR.md`.

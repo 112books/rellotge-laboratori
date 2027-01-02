@@ -1,5 +1,13 @@
 # Canvis
 
+## 1.2.1
+
+- **Donacions sense el número a la vista**: el panell d'ajustos ja no ensenya
+  el número de Bizum ni un enllaç a GitHub Sponsors que donava 404. La via que
+  surt és la pàgina de contacte de linuxbcn.com, igual que a la pàgina del
+  projecte. El número tampoc no surt als documents del repositori ni a les
+  captures de pantalla.
+
 ## 1.2.0
 
 - **Avís de mode avió**: cap aplicació web no pot silenciar les notificacions
@@ -31,8 +39,7 @@
   recomanats pel fabricant per defecte (ILFORD MULTIGRADE 1+9: 100 còpies;
   ILFOSTOP 1+19: 60; RAPID FIXER 1+4: 40) i botó per restaurar-los.
 - **Donacions**: bloc "Convida'm a un xupito de Rodinal" al panell d'ajustos,
-  configurable a `donacions.js`: Bizum (+34 687 836 757, el número es munta
-  per trossos perquè no el caçin els cercadors de telèfons) i GitHub Sponsors.
+  configurable a `donacions.js`.
 - L'aplicació ja **no enllaça a GitHub ni al ZIP**: només a la pàgina del
   projecte a linuxbcn.com, on són les instruccions i les descàrregues.
 - Pàgina del projecte a LinuxBCN.com, en català i anglès, amb captures de

@@ -64,8 +64,8 @@ acord: el Gold, el Silver i el Suport s'apliquen igual als dos llocs.
 Si et fa servei, la via més directa és una **donació** des del panell
 d'ajustos de l'aplicació o aquí:
 
-- **Bizum:** +34 687 836 757 (des de l'app del teu banc)
-- **GitHub Sponsors:** https://github.com/sponsors/112books
+- **Contacte:** https://linuxbcn.com/ca/contacte/ (et diem com fer-ho: Bizum o
+  transferència; les dades no es publiquen aquí)
 - Altres vies (Ko-fi, PayPal) es poden activar a `donacions.js` quan calgui.
 
 ## Candidats a patrocinador
@@ -189,7 +189,7 @@ la otra aplicación web del proyecto. Sin exclusividad, sin cambios de licencia
 (sigue siendo MIT) y sin publicidad: los créditos son una línea discreta, no
 una ventana.
 
-Donaciones: **Bizum** +34 687 836 757 · **[GitHub Sponsors](https://github.com/sponsors/112books)**
+Donaciones: escríbenos desde https://linuxbcn.com/ca/contacte/ y te decimos cómo (Bizum o transferencia; los datos no se publican aquí)
 
 Contacto: https://linuxbcn.com/ca/contacte/
 
@@ -227,7 +227,10 @@ reviewing development times, and answering questions.
 - **Same scheme for the [Positivador](https://positivador.linuxbcn.com/)**,
   the project's other web app: one agreement can cover both.
 
-Get in touch: https://linuxbcn.com/ca/contacte/ or
-https://github.com/sponsors/112books
+Get in touch: https://linuxbcn.com/ca/contacte/
+
+Donations (a shot of Rodinal): write to us from that same contact page and we
+will tell you how (Bizum or bank transfer; the details are not published
+here).
 
 The candidate list and the outreach email above apply in English too.

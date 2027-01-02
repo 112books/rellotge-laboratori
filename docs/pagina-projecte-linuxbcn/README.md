@@ -16,5 +16,13 @@ carpeta del web. Per refer-les:
 node eines/fes-captures.mjs
 ```
 
+- `01-rellotge-laboratori-tableta.png` és la portada (vista de tauleta
+  apaïsada, 1644×1260, amb una vora genèrica sense marca).
+- `01-rellotge-laboratori.png` i `05-en-marxa.png` són la primera galeria;
+  `02-control-horari.png` i `04-ajustos-quimica.png`, la segona.
+- A `04-ajustos-quimica.png` el bloc de donacions s'amaga: el número de
+  Bizum no ha de sortir en cap captura publicada.
+
 Si es canvia el text, cal copiar-ho tot dues vegades: aquí (per tenir-ne la
-còpia) i al web de linuxbcn.
+còpia) i al web de linuxbcn. I sempre en els dos sentits: abans de tocar res,
+comprova que la còpia d'aquí i la del web diuen el mateix.

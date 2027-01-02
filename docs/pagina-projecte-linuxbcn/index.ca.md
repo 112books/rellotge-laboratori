@@ -7,12 +7,13 @@ year: 2026
 date: 2026-12-22
 client: "projecte propi"
 sector: "fotografia"
-description: "Rellotge de cambra fosca amb llum vermella per al revelat de paper fotogràfic. Funciona sense internet i també en iPads vells. Programari lliure."
+description: "Rellotge de cambra fosca amb llum vermella per al revelat de paper fotogràfic. Funciona sense internet i en qualsevol aparell amb navegador web. Programari lliure."
 lastmod: "2026-12-22"
 draft: false
 serveis: ["aplicacio-web", "cas-propi"]
+etiquetes: ["WebApp", "ProgramariLliure"]
 web: "https://112books.github.io/rellotge-laboratori/"
-image: "01-rellotge-laboratori.png"
+image: "01-rellotge-laboratori-tableta.png"
 ---
 
 ## Un rellotge que no enlluerna
@@ -41,7 +42,7 @@ Cada bany acabat queda apuntat en un **registre** amb la data i la durada, que e
 
 Els límits de partida són els que recomana el fabricant per a 1 litre i còpies de 20×25 cm (ILFORD MULTIGRADE 1+9, 100 còpies; ILFOSTOP 1+19, 60 còpies de paper RC; RAPID FIXER 1+4, 40 còpies), i es poden adaptar a la teva química i a la teva manera de treballar.
 
-{{< gallery "02-control-horari.png" "04-ajustos-quimica-donacions.png" >}}
+{{< gallery "02-control-horari.png" "04-ajustos-quimica.png" >}}
 
 ---
 
@@ -51,9 +52,11 @@ Hi ha un risc que no és el rellotge: una finestra de WhatsApp o una trucada que
 
 ---
 
-## Funciona sense internet (i en iPads vells)
+## Funciona sense internet (i en aparells vells)
 
 Un cop carregat, el rellotge funciona **sense cap connexió**: es pot instal·lar a la pantalla d'inici com una aplicació i no fa ni una sola petició a internet. Cap compte d'usuari, cap servidor, cap dada que surti de l'aparell: els ajustos i el registre es queden al navegador.
+
+Es pot fer servir a **qualsevol aparell amb navegador web**: mòbil, tauleta o ordinador, sigui Android, iPhone o iPad, Windows, macOS o Linux. No és cap aplicació d'una sola plataforma ni s'ha d'instal·lar de cap botiga.
 
 També està fet per a **aparells vells**: funciona amb iOS 9, amb pantalles de 320 px i amb qualsevol navegador remot, perquè no fa servir cap llibreria externa. Mentre el rellotge corre, l'aplicació intenta que la pantalla no s'apagui (amb Screen Wake Lock o, en iOS antic, amb un vídeo en bucle).
 
@@ -61,7 +64,7 @@ També està fet per a **aparells vells**: funciona amb iOS 9, amb pantalles de 
 
 ## Com instal·lar-lo
 
-1. Obre **[112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)** al Safari de l'iPad o l'iPhone (o a qualsevol navegador).
+1. Obre **[112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)** en el navegador que facis servir (Safari, Chrome, Firefox, Edge…). Va igual en un mòbil, una tauleta o un ordinador.
 2. Toca **Compartir → Afegeix a la pantalla d'inici**. A partir d'aquí s'obre a pantalla completa i ja funciona sense internet.
 3. Si el vols del tot independent de la xarxa: descarrega el [ZIP del projecte](https://github.com/112books/rellotge-laboratori/archive/refs/heads/main.zip) o el [fitxer únic HTML](https://github.com/112books/rellotge-laboratori/raw/main/dist/rellotge-laboratori.html), que porta tot el codi a dins i s'obre amb dos tocs.
 4. Per provar-lo en local: `python3 eines/servidor-local.py` i obrir `http://localhost:8080`.
@@ -90,12 +93,7 @@ Tot és sempre material de fotografia analògica i tot és sempre **en vermell s
 
 ## Convida'm a un chupito de Rodinal
 
-El rellotge és gratuït i es manté amb temps voluntari. Si t'ha estalviat una còpia o una estona a la cambra fosca, pots fer una donació des del panell d'ajustos de l'aplicació:
-
-- **Bizum:** +34 687 836 757
-- **[GitHub Sponsors](https://github.com/sponsors/112books)** (targeta, puntual o mensual)
-
-Es fa servir per pagar hores de proves i mantenir el projecte viu.
+El rellotge és gratuït i es manté amb temps voluntari. Si t'ha estalviat una còpia o una estona a la cambra fosca i vols contribuir a pagar les hores de proves, escriu-nos des de la [pàgina de contacte](/contacte/) i t'expliquem com fer-ho (Bizum o transferència): les dades no es publiquen aquí.
 
 → [112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)
 → [Codi font a GitHub](https://github.com/112books/rellotge-laboratori)

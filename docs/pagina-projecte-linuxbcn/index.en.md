@@ -7,12 +7,13 @@ year: 2026
 date: 2026-12-22
 client: "own project"
 sector: "photography"
-description: "A darkroom timer with a red safelight interface for developing photographic paper. Works offline and on old iPads. Free software."
+description: "A darkroom timer with a red safelight interface for developing photographic paper. Works offline on any device with a web browser. Free software."
 lastmod: "2026-12-22"
 draft: false
 serveis: ["aplicacio-web", "cas-propi"]
+tags: ["WebApp", "FreeSoftware"]
 web: "https://112books.github.io/rellotge-laboratori/"
-image: "01-rellotge-laboratori.png"
+image: "01-rellotge-laboratori-tableta.png"
 ---
 
 ## A timer that doesn't fog your paper
@@ -41,7 +42,7 @@ Every finished bath is logged with its date and duration, and the log can be exp
 
 The default limits are the manufacturer's recommendations for 1 litre and 20×25 cm prints (ILFORD MULTIGRADE 1+9, 100 prints; ILFOSTOP 1+19, 60 RC prints; RAPID FIXER 1+4, 40 prints), and you can adapt them to your own chemistry and habits.
 
-{{< gallery "02-control-horari.png" "04-ajustos-quimica-donacions.png" >}}
+{{< gallery "02-control-horari.png" "04-ajustos-quimica.png" >}}
 
 ---
 
@@ -51,9 +52,11 @@ There is one risk that is not the timer: a WhatsApp window or an incoming call l
 
 ---
 
-## Works offline (and on old iPads)
+## Works offline (and on old hardware)
 
 Once loaded, the timer works **with no connection at all**: it installs to the home screen like an app and makes not a single network request. No user account, no server, no data leaving the device: settings and the log stay in the browser.
+
+It runs on **any device with a web browser**: phone, tablet or computer, whether Android, iPhone or iPad, Windows, macOS or Linux. It is not a single-platform app and there is nothing to install from any store.
 
 It is also built for **old hardware**: it runs on iOS 9, on 320 px screens and on any recent browser, because it uses no external library. While the timer runs, the app tries to keep the screen awake (Screen Wake Lock or, on old iOS, a looping video).
 
@@ -61,7 +64,7 @@ It is also built for **old hardware**: it runs on iOS 9, on 320 px screens and o
 
 ## How to install it
 
-1. Open **[112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)** in Safari on your iPad or iPhone (or any browser).
+1. Open **[112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)** in whatever browser you use (Safari, Chrome, Firefox, Edge…). It works the same on a phone, a tablet or a computer.
 2. Tap **Share → Add to Home Screen**. From then on it opens full screen and works offline.
 3. To be fully independent of the network: download the [project ZIP](https://github.com/112books/rellotge-laboratori/archive/refs/heads/main.zip) or the [single HTML file](https://github.com/112books/rellotge-laboratori/raw/main/dist/rellotge-laboratori.html), which carries all the code inside and opens with two taps.
 4. To try it locally: `python3 eines/servidor-local.py` and open `http://localhost:8080/`.
@@ -90,12 +93,7 @@ Everything is always analogue photography material and always **red on black**: 
 
 ## Buy me a shot of Rodinal
 
-The timer is free and maintained on volunteer time. If it has saved you a print or an evening in the darkroom, you can donate from the app's settings panel:
-
-- **Bizum (Spain):** +34 687 836 757
-- **[GitHub Sponsors](https://github.com/sponsors/112books)** (card, one-off or monthly)
-
-It pays for testing hours and keeps the project alive.
+The timer is free and maintained on volunteer time. If it has saved you a print or an evening in the darkroom and you want to help cover the testing hours, write to us from the [contact page](/en/contacte/) and we will tell you how (Bizum or bank transfer): those details are not published here.
 
 → [112books.github.io/rellotge-laboratori](https://112books.github.io/rellotge-laboratori/)
 → [Source code on GitHub](https://github.com/112books/rellotge-laboratori)
